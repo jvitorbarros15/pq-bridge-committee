@@ -1,0 +1,4 @@
+scheme,draft_price,key_bytes,signature_bytes,gas_k21_osaka,store_31_keys_osaka,gas_k21_amsterdam,store_31_keys_amsterdam
+ML-DSA-44,6500,1312,2420,2042570,10448923,3281816,69384325
+ML-DSA-87,13500,2592,4627,3887820,19028761,6247320,130746003
+Falcon-512,3000,897,666,577510,7667181,924568,49489715

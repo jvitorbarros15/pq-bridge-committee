@@ -1,0 +1,8 @@
+{
+ "random_keys": 150,
+ "honest_parts_checked": 5550,
+ "false_alarms": 0,
+ "random_bit_flips": 3000,
+ "missed": 0,
+ "blamed_on_a_correct_part": 0
+}

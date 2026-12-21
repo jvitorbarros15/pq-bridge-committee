@@ -1,0 +1,105 @@
+# Post-quantum bridge committees on Ethereum: ML-DSA, Falcon and LMS
+
+Code, contracts and raw results for the paper "Post-Quantum Bridge Committees on Ethereum: Measuring ML-DSA, Falcon and LMS" by João Vitor Barros da Silva. MIT license.
+
+Questions: does a post-quantum bridge quorum fit in one Ethereum transaction under the 2^24 = 16,777,216 gas cap (EIP-7825), what decides it, and what does it take to install the keys safely?
+
+All figures are `gasUsed` from receipts on a local Anvil chain with Osaka rules. "Fits" means a chain that enforces the cap accepted the transaction with a 2^24 gas limit.
+
+## Comparison (`schemes.csv`)
+
+| Scheme | NIST category | Gas at k = 21 | Largest k that fits | Replace 31 members | Per message, batch of 256, against ECDSA |
+|---|---|---:|---:|---:|---:|
+| ECDSA | none | 203,409 | at least 31 | 0.43M | 1 |
+| Falcon-512 | 1 | 7,080,082 | at least 31 | 16.0M | 1.33 |
+| LMS, W4, height 20 | not in these categories | 7,943,536 | at least 31 | 8.5M | 1.38 |
+| ML-DSA-44, keys as code | 2 | 10,664,260 | at least 31 | 152.7M | 1.51 |
+| ML-DSA-65, keys as code | 3 | 13,240,675 | 26 | 276.0M | 1.63 |
+| Falcon-1024 | 5 | 13,741,617 | 25 | 29.7M | 1.66 |
+| ML-DSA-87, keys as code | 5 | 18,541,250, does not fit | 18 | 471.2M | 1.89 |
+
+- ML-DSA-44 and -87 take expanded keys on trust; only the ML-DSA-65 rotation includes the registry.
+- With draft precompile prices (`precompile_prices.csv`), 21 signatures cost 0.58M for Falcon-512, 2.04M for ML-DSA-44 and 2.79M for ML-DSA-65.
+- The deployed Falcon verifiers accept all 200 official NIST signatures and none with a changed message (`falcon_official.json`).
+- The stored key separates the schemes: 21,216, 38,112 or 67,680 bytes for ML-DSA in ZKNOX's format, 1,024 or 2,048 for Falcon, 56 for LMS.
+- LMS is stateful. The bridge records the digest accepted at each one-time leaf, as ERC-8443 requires, but leaves out that draft's key freezing, identifier salts and proof of possession.
+- LMS test keys have one real leaf under a random path, because 2^20 leaves are slow to build. Falcon keys and samples come from ZKNOX's Python reference, so they are less independent than the OpenSSL signatures used for ML-DSA.
+- `Lms.sol` is compiled with 200 optimizer runs, SKALE's own setting, because the library does not compile with 1,000,000. LMS with W2 costs 8.39M at k = 21.
+- Median mainnet base fee over the last year, one block a day: 0.114 gwei; 95th percentile 1.02 gwei (`base_fees.csv`).
+
+## ML-DSA-65 quorum cost
+
+| Check | Largest k that fits | Gas at k = 21 |
+|---|---:|---:|
+| ECDSA (`ecrecover`) | at least 31 (all tried) | 203,409 |
+| ZKNOX verifier, expanded key stored as contract code | 26 | 13,240,675 |
+| ZKNOX verifier, expanded key in calldata | 12 | does not fit |
+| SKALE verifier, expanded key stored as contract code | 4 | does not fit |
+| Priced as a precompile, 9,000 or 17,000 gas (EIP-8355 and EIP-8051 drafts) | at least 31 (all tried) | 2,786,920 |
+
+- A 21-of-31 quorum fits, at 65 times the ECDSA cost. Over 20 random signer subsets and 5 roots, k = 21 and k = 26 always fit.
+- Keys in calldata are priced by the EIP-7623 floor at every k tried. So is the precompile quorum: signature bytes alone keep it at 13.7 times ECDSA. The precompile rows use a stand-in contract that burns the draft price and verifies nothing.
+- The two verifiers do different work and are not ranked here. SKALE derives the expanded key on chain and was built with 200 optimizer runs; ZKNOX takes the key as given and was built with 1,000,000.
+- Batching spreads the quorum. Per message, ML-DSA-65 costs 48 times ECDSA for a batch of 1, 10.2 for 16, 1.63 for 256 and 1.16 for 1,024 (`per_message_21_of_31.csv`).
+- Splitting 21 signatures over 2 transactions adds under 1%.
+
+## Key binding
+
+ZKNOX's verifier trusts the expanded key it is given and says the caller must bind it. If a bridge skips that step, the quorum can be meaningless: under an all-zero expanded key, `measure.py` forges a signature with no secret and the bridge accepts it (`forgery.json`). SKALE's source warns of the same risk and expands keys on chain.
+
+`src/KeyRegistry.sol` lets the quorum approve standard 1,952-byte FIPS 204 keys by hash while any untrusted party supplies the expansion. The supplier posts a bond. During a window, anyone can name one of 37 parts as wrong, and the contract recomputes only that part. The bridge resolves each approved key hash to its finalized expansion.
+
+| Per signer | Gas |
+|---|---:|
+| Expanded key storage (ZKNOX format) | 8,223,831 |
+| Register and finalize, on top of storage | 211,499 |
+| Challenge: one polynomial of A | 558,948 to 615,322 |
+| Challenge: one polynomial of t1 | about 243,970 |
+| Challenge: tr and layout | 1,205,159 |
+| Full on-chain expansion including storage (SKALE format) | 13,961,706 |
+
+Finalizing credits the bond, which the supplier withdraws. Under Amsterdam rules (`bind.py amsterdam`), register and finalize costs 576,186.
+
+Tests: `bind.py` runs 17 checks under each rule set, including a full 21-of-31 rotation through the registry with the real verifier. `fuzz.py` found no false alarm in 5,550 parts of 150 random keys, and all 3,000 random bit flips were caught in the right part and in no other part tried.
+
+What it does not do:
+
+- It needs at least one honest party that recomputes each expansion and gets a challenge included before the window closes. Half the bond is burned, so the author of a false claim always loses something, but a searcher can still take the challenger's half.
+- The window (one day in the tests) delays every rotation. Emergency replacement needs standby keys registered in advance.
+- It assumes deployed code cannot change, which holds where EIP-6780 is active.
+- It does not judge the FIPS 204 key. An owner can choose a well-formed key with t1 = 0, for which anyone can sign; `bind.py` demonstrates it. This is equivalent to publishing a secret key.
+
+The pattern, pointing at one failing step that the chain then rechecks, comes from work on naysayer proofs, applied to post-quantum signatures by poqeth (ASIACCS 2025). Here it is applied to expanded keys.
+
+## Rotation
+
+Replacing all 31 seats costs 13.24M gas to approve, 1.29M to install through the registry, 6.6M to register and finalize, and 254.9M to store the new expanded keys. The ECDSA equivalent is 0.20M and 0.23M.
+
+## Sensitivity
+
+- **Verifier version** (`commits.py`, `verifier_versions.csv`): with keys as code, 21 signatures cost 33.9M gas on ZKNOX's commit of 20 October 2026, 24.7M on 8 December and 13.5M on 19 December. The largest quorum under the cap goes from 10 to 14 to 26.
+- **Next upgrade** (`next_fork.py`, `next_fork.csv`): under Anvil's Amsterdam rules, storing one expanded key rises from 8.22M to 59.23M gas (EIP-8037), and each signature with its key in calldata from 1.34M to 2.65M (EIP-7976). The 21-signature quorum with keys as code stays at 13.35M, and one priced as a precompile rises from 2.79M to 4.48M.
+- ZKNOX compared stored and calldata keys before us, estimated the same 59.2M, and removed stored keys in commit 6a1b37a.
+
+## Method
+
+- `src/Bridge.sol`: one bridge per verification path with a common digest (chain id, contract, epoch, root), signer order, replay protection, rotation and Merkle execution.
+- `mldsa65.py`: keys and deterministic signatures from OpenSSL 3.5.3, and the expanded key. `test_mldsa65.py` checks the expansion against the distinct keys in ZKNOX's vectors: 1 for ML-DSA-44, 26 for ML-DSA-65 and 26 for ML-DSA-87.
+- `signing_time.py`: time to sign one digest with ECDSA and ML-DSA in OpenSSL (`signing_time.csv`).
+- `testnet.py`: the quorums and one registry dispute as real Sepolia transactions, with committees of 21. `rehearse` runs them on a local fork; `send` publishes them. The wallet key and transaction logs stay in `C:/dev/qlink-tools/testnet`. Published on 21 December 2026 from `0x48C9B7E79F919600235f30905256E3accC3a32a4`: 129 transactions, each with the gas of the rehearsal (`testnet.csv` has the hashes).
+- `Falcon.sol`, `Lms.sol`, `MlDsa.sol`, `falcon_signer.py`, `alternatives.py`: the other schemes, with 96 negative tests (first run about a minute, then keys are cached). `test_falcon_signer.py` checks the key transform against 200 NIST round-3 keys. `summary.py` derives `schemes.csv` from the other CSVs, and `fees.py` samples base fees from a public node.
+- `measure.py`, `bind.py` and `fuzz.py` (about 15 s each): the ML-DSA-65 results. 58 negative tests are listed in `negative_tests.csv`. They show that specific misuse fails; they are not a security proof.
+
+Tools expected in `C:/dev/qlink-tools`: Foundry v1.11.0; ZKNoxHQ/ETHDILITHIUM branch `mldsa-verity` at 742604e; skalenetwork/mldsa-solidity at 088fee2; skalenetwork/lms-solidity at a83e0d6; ZKNoxHQ/ETHFALCON branch `exp/pq-verifier-gas` at 78e591f, in `src/falcon8`. Build each verifier with its own `foundry.toml`, then run `forge build` here.
+
+## Limits
+
+- Everything here is unaudited research code, and ZKNOX's branch changes daily. Results hold for the pinned commits.
+- `measure.py` deploys its bridge without the registry. The registry is used only at installation, so quorum cost does not change.
+- `execute` credits a balance in place of a real token transfer.
+- Batches, rotations and committees of 31 ran on local chains only; Sepolia ran single quorums of 21 and one registry cycle, through one public node.
+
+## Prior work
+
+- https://github.com/proofofian/pq-quorum-gas measured ECDSA and Falcon quorums under the same cap and projected ML-DSA-65.
+- ERC-8443 (draft) defines a bridge committee signing batch Merkle roots with LMS. The digest and batch structure here follow the same pattern.

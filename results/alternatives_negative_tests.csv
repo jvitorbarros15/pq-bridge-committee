@@ -1,0 +1,97 @@
+scheme,case,expected,passed
+Falcon-512,same signer twice,BadSigner(),True
+Falcon-512,signers out of order,BadSigner(),True
+Falcon-512,index outside the committee,BadSigner(),True
+Falcon-512,signature of another signer,BadSignature(),True
+Falcon-512,"one flipped bit, start",BadSignature(),True
+Falcon-512,"one flipped bit, middle",BadSignature(),True
+Falcon-512,"one flipped bit, end",BadSignature(),True
+Falcon-512,signatures for another root,BadSignature(),True
+Falcon-512,one signature short,BelowThreshold(),True
+Falcon-512,truncated signature,BadLength(),True
+Falcon-512,signatures of the sister scheme,BadLength(),True
+Falcon-512,replay on another chain id,BadSignature(),True
+Falcon-512,same s2 with a coefficient plus q,BadSignature(),True
+Falcon-512,all-zero s2,BadSignature(),True
+Falcon-512,key field equal to q,BadKey(),True
+Falcon-512,key field of 2^15,BadKey(),True
+Falcon-512,stored key that is not the approved one,BadKey(),True
+Falcon-512,accepted root submitted again,Replay(),True
+Falcon-512,split quorum padded with repeats,root stays unaccepted,True
+Falcon-1024,same signer twice,BadSigner(),True
+Falcon-1024,signers out of order,BadSigner(),True
+Falcon-1024,index outside the committee,BadSigner(),True
+Falcon-1024,signature of another signer,BadSignature(),True
+Falcon-1024,"one flipped bit, start",BadSignature(),True
+Falcon-1024,"one flipped bit, middle",BadSignature(),True
+Falcon-1024,"one flipped bit, end",BadSignature(),True
+Falcon-1024,signatures for another root,BadSignature(),True
+Falcon-1024,one signature short,BelowThreshold(),True
+Falcon-1024,truncated signature,BadLength(),True
+Falcon-1024,signatures of the sister scheme,BadLength(),True
+Falcon-1024,replay on another chain id,BadSignature(),True
+Falcon-1024,same s2 with a coefficient plus q,BadSignature(),True
+Falcon-1024,all-zero s2,BadSignature(),True
+Falcon-1024,key field equal to q,BadKey(),True
+Falcon-1024,key field of 2^15,BadKey(),True
+Falcon-1024,stored key that is not the approved one,BadKey(),True
+Falcon-1024,accepted root submitted again,Replay(),True
+Falcon-1024,split quorum padded with repeats,root stays unaccepted,True
+LMS W4 h20,same signer twice,BadSigner(),True
+LMS W4 h20,signers out of order,BadSigner(),True
+LMS W4 h20,index outside the committee,BadSigner(),True
+LMS W4 h20,signature of another signer,BadSignature(),True
+LMS W4 h20,"one flipped bit, start",BadSignature(),True
+LMS W4 h20,"one flipped bit, middle",BadSignature(),True
+LMS W4 h20,"one flipped bit, end",BadSignature(),True
+LMS W4 h20,signatures for another root,BadSignature(),True
+LMS W4 h20,one signature short,BelowThreshold(),True
+LMS W4 h20,truncated signature,BadLength(),True
+LMS W4 h20,signatures of the sister scheme,BadLength(),True
+LMS W4 h20,replay on another chain id,BadSignature(),True
+LMS W4 h20,accepted root submitted again,Replay(),True
+LMS W4 h20,one-time leaf used for a second root,LeafReused(),True
+LMS W4 h20,split quorum padded with repeats,root stays unaccepted,True
+LMS W2 h20,same signer twice,BadSigner(),True
+LMS W2 h20,signers out of order,BadSigner(),True
+LMS W2 h20,index outside the committee,BadSigner(),True
+LMS W2 h20,signature of another signer,BadSignature(),True
+LMS W2 h20,"one flipped bit, start",BadSignature(),True
+LMS W2 h20,"one flipped bit, middle",BadSignature(),True
+LMS W2 h20,"one flipped bit, end",BadSignature(),True
+LMS W2 h20,signatures for another root,BadSignature(),True
+LMS W2 h20,one signature short,BelowThreshold(),True
+LMS W2 h20,truncated signature,BadLength(),True
+LMS W2 h20,signatures of the sister scheme,BadLength(),True
+LMS W2 h20,replay on another chain id,BadSignature(),True
+LMS W2 h20,accepted root submitted again,Replay(),True
+LMS W2 h20,one-time leaf used for a second root,LeafReused(),True
+LMS W2 h20,split quorum padded with repeats,root stays unaccepted,True
+ML-DSA-44,same signer twice,BadSigner(),True
+ML-DSA-44,signers out of order,BadSigner(),True
+ML-DSA-44,index outside the committee,BadSigner(),True
+ML-DSA-44,signature of another signer,BadSignature(),True
+ML-DSA-44,"one flipped bit, start",BadSignature(),True
+ML-DSA-44,"one flipped bit, middle",BadSignature(),True
+ML-DSA-44,"one flipped bit, end",BadSignature(),True
+ML-DSA-44,signatures for another root,BadSignature(),True
+ML-DSA-44,one signature short,BelowThreshold(),True
+ML-DSA-44,truncated signature,BadLength(),True
+ML-DSA-44,signatures of the sister scheme,BadLength(),True
+ML-DSA-44,replay on another chain id,BadSignature(),True
+ML-DSA-44,accepted root submitted again,Replay(),True
+ML-DSA-44,split quorum padded with repeats,root stays unaccepted,True
+ML-DSA-87,same signer twice,BadSigner(),True
+ML-DSA-87,signers out of order,BadSigner(),True
+ML-DSA-87,index outside the committee,BadSigner(),True
+ML-DSA-87,signature of another signer,BadSignature(),True
+ML-DSA-87,"one flipped bit, start",BadSignature(),True
+ML-DSA-87,"one flipped bit, middle",BadSignature(),True
+ML-DSA-87,"one flipped bit, end",BadSignature(),True
+ML-DSA-87,signatures for another root,BadSignature(),True
+ML-DSA-87,one signature short,BelowThreshold(),True
+ML-DSA-87,truncated signature,BadLength(),True
+ML-DSA-87,signatures of the sister scheme,BadLength(),True
+ML-DSA-87,replay on another chain id,BadSignature(),True
+ML-DSA-87,accepted root submitted again,Replay(),True
+ML-DSA-87,split quorum padded with repeats,root stays unaccepted,True

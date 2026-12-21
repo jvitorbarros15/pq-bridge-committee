@@ -1,0 +1,11 @@
+item,gas
+"ZKNOX Keccak helper, once per chain",3607966
+"ZKNOX verifier, once per chain",10515995
+"ZKNOX expanded keys, 31 signers",254938786
+"ZKNOX expanded key, mean per signer",8223831
+ZknoxBridge deployment with 31 signers,4187894
+"SKALE factory, once per chain",4158456
+"SKALE expanded key, mean per signer (8 registered)",13961706
+SkaleBridge deployment with 31 signers,1786441
+EcdsaBridge deployment with 31 signers,1751262
+"FIPS 204 key as code, mean per signer",475453

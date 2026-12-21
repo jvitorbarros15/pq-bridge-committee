@@ -1,0 +1,42 @@
+{
+ "registry_deployment_gas": 25538727,
+ "register_gas_mean": 300591,
+ "finalize_gas_mean": 275595,
+ "withdraw_gas": 29348,
+ "challenge_gas_A_hat": [
+  565648,
+  622522
+ ],
+ "challenge_gas_t1": [
+  250665,
+  250677
+ ],
+ "challenge_gas_tr and layout": [
+  1212359,
+  1212359
+ ],
+ "rotation_31_seats_through_registry": {
+  "approve": 13342869,
+  "install": 2052408,
+  "next_batch": 13345887
+ },
+ "checks": {
+  "a wrong claim on an honest code pair does not block it": true,
+  "same claim registered twice fails": true,
+  "no part of an honest key can be challenged (3 keys x 37 parts)": true,
+  "one wrong coefficient is caught in each of the 37 parts": true,
+  "a challenge to a correct part of a wrong key fails": true,
+  "half the bond is burned even if the author challenges first": true,
+  "a revoked claim cannot be challenged again": true,
+  "the forgeable null expansion is caught": true,
+  "no finalization inside the window": true,
+  "a bridge refuses keys that are not final": true,
+  "a sound expansion of the weak key t1 = 0 passes every part": true,
+  "no challenge after the window": true,
+  "a revoked claim cannot be finalized": true,
+  "a claim is finalized once": true,
+  "every bond is paid out": true,
+  "21-of-31 rotation and a batch by the new committee, end to end": true,
+  "limit: anyone signs for a seat whose owner chose t1 = 0": true
+ }
+}

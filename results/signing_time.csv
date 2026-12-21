@@ -1,0 +1,5 @@
+scheme,signatures,median_us,p99_us,max_signature_bytes
+ECDSA secp256k1,5000,205.5,370.7,72
+ML-DSA-44,5000,278.7,1272.7,2420
+ML-DSA-65,5000,429.9,2037.7,3309
+ML-DSA-87,5000,518.5,2179.2,4627

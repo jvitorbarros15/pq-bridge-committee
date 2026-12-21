@@ -1,0 +1,59 @@
+bridge,case,expected,passed
+ZKNOX,same signer twice,BadSigner(),True
+ZKNOX,signers out of order,BadSigner(),True
+ZKNOX,index outside the committee,BadSigner(),True
+ZKNOX,signature of another signer,BadSignature(),True
+ZKNOX,one flipped signature bit,BadSignature(),True
+ZKNOX,signatures for another root,BadSignature(),True
+ZKNOX,one signature short,BelowThreshold(),True
+ZKNOX,truncated signature,BadLength(),True
+ZKNOX,rotation nobody approved,NotApproved(),True
+ZKNOX,signatures made for another bridge,BadSignature(),True
+ZKNOX,z out of range,BadSignature(),True
+ZKNOX,malformed hint,BadSignature(),True
+ZKNOX,replay on another chain id,BadSignature(),True
+ZKNOX,accepted root submitted again,Replay(),True
+ZKNOX,split quorum padded with repeats,root stays unaccepted,True
+ZKNOX,approved rotation with a changed threshold,NotApproved(),True
+ZKNOX,old committee after rotation,BadSignature(),True
+ZKNOX,same rotation twice,NotApproved(),True
+SKALE,same signer twice,BadSigner(),True
+SKALE,signers out of order,BadSigner(),True
+SKALE,index outside the committee,BadSigner(),True
+SKALE,signature of another signer,BadSignature(),True
+SKALE,one flipped signature bit,BadSignature(),True
+SKALE,signatures for another root,BadSignature(),True
+SKALE,one signature short,BelowThreshold(),True
+SKALE,truncated signature,BadLength(),True
+SKALE,rotation nobody approved,NotApproved(),True
+SKALE,signatures made for another bridge,BadSignature(),True
+SKALE,z out of range,BadSignature(),True
+SKALE,malformed hint,BadSignature(),True
+SKALE,replay on another chain id,BadSignature(),True
+SKALE,accepted root submitted again,Replay(),True
+SKALE,split quorum padded with repeats,root stays unaccepted,True
+SKALE,approved rotation with a changed threshold,NotApproved(),True
+SKALE,old committee after rotation,BadSignature(),True
+SKALE,same rotation twice,NotApproved(),True
+ECDSA,same signer twice,BadSigner(),True
+ECDSA,signers out of order,BadSigner(),True
+ECDSA,index outside the committee,BadSigner(),True
+ECDSA,signature of another signer,BadSignature(),True
+ECDSA,one flipped signature bit,BadSignature(),True
+ECDSA,signatures for another root,BadSignature(),True
+ECDSA,one signature short,BelowThreshold(),True
+ECDSA,truncated signature,BadLength(),True
+ECDSA,rotation nobody approved,NotApproved(),True
+ECDSA,replay on another chain id,BadSignature(),True
+ECDSA,accepted root submitted again,Replay(),True
+ECDSA,split quorum padded with repeats,root stays unaccepted,True
+ECDSA,approved rotation with a changed threshold,NotApproved(),True
+ECDSA,old committee after rotation,BadSignature(),True
+ECDSA,same rotation twice,NotApproved(),True
+ZKNOX,substituted calldata key,BadSigner(),True
+ZKNOX,deployment with threshold 0,BadThreshold(),True
+ZKNOX,execution under an unaccepted root,BadProof(),True
+ZKNOX,changed amount,BadProof(),True
+ZKNOX,message for another bridge,WrongDestination(),True
+ZKNOX,wrong proof,BadProof(),True
+ZKNOX,message executed twice,Replay(),True

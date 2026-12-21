@@ -1,0 +1,12 @@
+{
+ "Falcon-512": {
+  "official_signatures": 100,
+  "accepted": 100,
+  "accepted_with_a_changed_message": 0
+ },
+ "Falcon-1024": {
+  "official_signatures": 100,
+  "accepted": 100,
+  "accepted_with_a_changed_message": 0
+ }
+}
