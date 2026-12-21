@@ -16,6 +16,7 @@ Falcon-512,all-zero s2,BadSignature(),True
 Falcon-512,key field equal to q,BadKey(),True
 Falcon-512,key field of 2^15,BadKey(),True
 Falcon-512,stored key that is not the approved one,BadKey(),True
+Falcon-512,approved key behind code that can run,BadKey(),True
 Falcon-512,accepted root submitted again,Replay(),True
 Falcon-512,split quorum padded with repeats,root stays unaccepted,True
 Falcon-1024,same signer twice,BadSigner(),True
@@ -35,6 +36,7 @@ Falcon-1024,all-zero s2,BadSignature(),True
 Falcon-1024,key field equal to q,BadKey(),True
 Falcon-1024,key field of 2^15,BadKey(),True
 Falcon-1024,stored key that is not the approved one,BadKey(),True
+Falcon-1024,approved key behind code that can run,BadKey(),True
 Falcon-1024,accepted root submitted again,Replay(),True
 Falcon-1024,split quorum padded with repeats,root stays unaccepted,True
 LMS W4 h20,same signer twice,BadSigner(),True

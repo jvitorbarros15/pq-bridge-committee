@@ -27,6 +27,7 @@ contract MlDsaBridge is BridgeBase {
         if (c.length % parts != 0) revert BadLength();
         for (uint256 i; i < c.length; ++i) {
             if (c[i].code.length != keySize / parts + 1) revert BadLength();
+            _halts(c[i]);
         }
         keyCode = c;
         return c.length / parts;

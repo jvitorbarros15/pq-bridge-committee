@@ -11,8 +11,6 @@ contract FalconBridge is BridgeBase {
     uint256 public immutable size; // bytes in a packed polynomial: 1,024 or 2,048
     address[] public keyCode;
 
-    error BadKey();
-
     constructor(uint256 t, bytes memory committee, address v, uint256 size_) {
         verifier = v;
         size = size_;
@@ -30,6 +28,7 @@ contract FalconBridge is BridgeBase {
         for (uint256 i; i < c.length; ++i) {
             address a = c[i];
             if (a.code.length != n + 1) revert BadLength();
+            _halts(a);
             uint256 bad;
             assembly ("memory-safe") {
                 extcodecopy(a, add(k, 32), 1, n)

@@ -269,6 +269,11 @@ def main():
                     _, a = free.must(None, code_contract(keys[s][1]))
                     deploy = code + abi(1, ("b", falcon_committee([(keccak(keys[s][0]), a)])), 1, len(keys[s][0]))
                     tests.append({"scheme": s, "case": "stored key that is not the approved one", "expected": "BadKey()", "passed": free.reverts(None, deploy, err("BadKey()"))})
+                    runnable = code_contract(keys[s][0])
+                    runnable = runnable[: runnable.index(b"\0" + keys[s][0])] + b"\x5b" + keys[s][0]
+                    _, a = free.must(None, runnable)
+                    deploy = code + abi(1, ("b", falcon_committee([(keccak(keys[s][0]), a)])), 1, len(keys[s][0]))
+                    tests.append({"scheme": s, "case": "approved key behind code that can run", "expected": "BadKey()", "passed": free.reverts(None, deploy, err("BadKey()"))})
                 snap = free.rpc("evm_snapshot")
                 free.must(A.bridge[s], submit(s, [0, 1, 2]))
                 expect(s, "accepted root submitted again", submit(s, [0, 1, 2]), "Replay()")

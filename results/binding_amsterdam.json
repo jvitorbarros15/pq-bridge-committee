@@ -16,9 +16,9 @@
   1212359
  ],
  "rotation_31_seats_through_registry": {
-  "approve": 13342869,
-  "install": 2052408,
-  "next_batch": 13345887
+  "approve": 13344885,
+  "install": 2068776,
+  "next_batch": 13343422
  },
  "checks": {
   "a wrong claim on an honest code pair does not block it": true,

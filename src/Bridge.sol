@@ -37,6 +37,7 @@ abstract contract BridgeBase {
     error BadThreshold();
     error WrongDestination();
     error NotApproved();
+    error BadKey();
 
     /// Installs an encoded committee and returns its size.
     function _install(bytes memory committee) internal virtual returns (uint256);
@@ -57,6 +58,17 @@ abstract contract BridgeBase {
         if (!accepted[rotationRoot(committee, threshold_)]) revert NotApproved();
         _setCommittee(committee, threshold_);
         emit CommitteeRotated(++epoch);
+    }
+
+    /// A key contract must begin with STOP. Code that cannot run cannot self-destruct in the
+    /// transaction that creates it, which EIP-6780 still allows, so its key cannot be swapped later.
+    function _halts(address a) internal view {
+        uint256 first;
+        assembly ("memory-safe") {
+            extcodecopy(a, 0, 0, 1)
+            first := byte(0, mload(0))
+        }
+        if (first != 0) revert BadKey();
     }
 
     function digest(bytes32 root) public view returns (bytes32) {
@@ -181,6 +193,8 @@ contract ZknoxBridge is BridgeBase {
         for (uint256 i; i < n; ++i) {
             (address a, address b) = (c[i][0], c[i][1]);
             if (a.code.length != HALF + 1 || b.code.length != HALF + 1) revert BadLength();
+            _halts(a);
+            _halts(b);
             assembly ("memory-safe") {
                 extcodecopy(a, add(k, 32), 1, HALF)
                 extcodecopy(b, add(k, 19088), 1, HALF)
