@@ -87,6 +87,7 @@ Replacing all 31 seats costs 13.24M gas to approve, 1.29M to install through the
 - `mldsa65.py`: keys and deterministic signatures from OpenSSL 3.5.3, and the expanded key. `test_mldsa65.py` checks the expansion against the distinct keys in ZKNOX's vectors: 1 for ML-DSA-44, 26 for ML-DSA-65 and 26 for ML-DSA-87.
 - `signing_time.py`: time to sign one digest with ECDSA and ML-DSA in OpenSSL (`signing_time.csv`).
 - `testnet.py`: the quorums and one registry dispute as real Sepolia transactions, with committees of 21. `rehearse` runs them on a local fork; `send` publishes them. The wallet key and transaction logs stay in `C:/dev/qlink-tools/testnet`. Published on 21 December 2026 from `0x48C9B7E79F919600235f30905256E3accC3a32a4`: 129 transactions, each with the gas of the rehearsal (`testnet.csv` has the hashes).
+- `testnet_extra.py`: a second Sepolia round of 68 transactions from the same wallet: a 21-of-31 Falcon-512 committee approves a rotation to 31 new keys, the new committee approves a batch of 256 messages, two are executed, and 7 checks pass (`testnet_extra.csv`).
 - `Falcon.sol`, `Lms.sol`, `MlDsa.sol`, `falcon_signer.py`, `alternatives.py`: the other schemes, with 96 negative tests (first run about a minute, then keys are cached). `test_falcon_signer.py` checks the key transform against 200 NIST round-3 keys. `summary.py` derives `schemes.csv` from the other CSVs, and `fees.py` samples base fees from a public node.
 - `measure.py`, `bind.py` and `fuzz.py` (about 15 s each): the ML-DSA-65 results. 58 negative tests are listed in `negative_tests.csv`. They show that specific misuse fails; they are not a security proof.
 
@@ -97,7 +98,7 @@ Tools expected in `C:/dev/qlink-tools`: Foundry v1.11.0; ZKNoxHQ/ETHDILITHIUM br
 - Everything here is unaudited research code, and ZKNOX's branch changes daily. Results hold for the pinned commits.
 - `measure.py` deploys its bridge without the registry. The registry is used only at installation, so quorum cost does not change.
 - `execute` credits a balance in place of a real token transfer.
-- Batches, rotations and committees of 31 ran on local chains only; Sepolia ran single quorums of 21 and one registry cycle, through one public node.
+- On Sepolia, batches, rotation and a committee of 31 ran for Falcon-512 only; other schemes ran single quorums of 21, through one public node.
 
 ## Prior work
 
