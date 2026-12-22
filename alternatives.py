@@ -191,12 +191,18 @@ def main():
                 install, _ = free.must(A.bridge[s], rotate)
                 assert approve[0]
                 free.rpc("evm_revert", snap)
+                install_amsterdam = ""
+                if ok:
+                    snap = C.c.rpc("evm_snapshot")
+                    assert C.run(s, 21, submit(s, range(21), root=2), keep=True)[0]
+                    install_amsterdam, _ = C.c.must(C.bridge[s], rotate)
+                    C.c.rpc("evm_revert", snap)
                 gas = gas_at(rows, s)
                 setup = {x["scheme"]: x for x in A.setup}[s]
                 summary.append({**setup, "key_storage_31_amsterdam": {x["scheme"]: x for x in C.setup}[s]["key_storage_31"],
                                 "signature_bytes": len(sigs[s, 0][0]), "gas_k21": gas, "gas_k21_amsterdam": next_gas,
                                 "largest_k_under_cap": max(r["k"] for r in rows if r["mode"] == s and r["accepted_under_cap"]),
-                                "rotation_approve": approve[1], "rotation_install": install})
+                                "rotation_approve": approve[1], "rotation_install": install, "rotation_install_amsterdam": install_amsterdam})
                 print(summary[-1])
             write("alternatives_quorum.csv", rows)
             write("alternatives.csv", summary)

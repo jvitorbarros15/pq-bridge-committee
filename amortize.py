@@ -3,7 +3,7 @@
 per message = execute + (quorum + rotation / R) / U
 U messages executed per batch of 256, R batches between full replacements of the 31 members.
 Execution is the mean over new recipients in execute_full.csv. Under the upcoming rules the
-rotation is key storage and approval under those rules plus installation under current rules.
+rotation is key storage, approval and installation under those rules, except ECDSA's installation, taken under current rules.
 """
 import csv
 import json
@@ -26,7 +26,7 @@ def install(s):
         return int(rot["ECDSA"]["install_gas"])
     if s == "ML-DSA-65":
         return binding["rotation_31_seats_through_registry"]["install"] + 31 * (binding["register_gas_mean"] + binding["finalize_gas_mean"])
-    return int(alt[s]["rotation_install"])
+    return int(alt[s]["rotation_install_amsterdam"])
 
 
 rows = []

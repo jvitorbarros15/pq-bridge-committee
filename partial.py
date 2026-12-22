@@ -4,7 +4,7 @@ The bridges reinstall the whole committee on rotation, so approval and installat
 with m; installation was measured with all 31 key contracts already deployed (alternatives.py
 rotates to the same keys in reverse order). Only new key storage, and for ML-DSA-65 the registry
 claims, scale with m. Installation rewrites all 31 entries, so it is an upper bound for a partial
-one, and under the upcoming rules it is taken from current rules except for ML-DSA-65.
+one, and under the upcoming rules it is taken from current rules only for ECDSA.
 Approval is the measured rotation approval under current rules and a 21-signature quorum under
 the upcoming ones, so a full replacement matches schemes.csv and amortization.csv.
 """
@@ -41,7 +41,7 @@ def parts(s, rules):
     if s == "ML-DSA-65":
         b = binding[rules]
         return q + b["rotation_31_seats_through_registry"]["install"], store + b["register_gas_mean"] + b["finalize_gas_mean"]
-    return q + int(alt[s]["rotation_install"]), store
+    return q + int(alt[s]["rotation_install" if rules == "osaka" else "rotation_install_amsterdam"]), store
 
 
 rows = []

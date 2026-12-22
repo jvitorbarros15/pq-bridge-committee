@@ -21,8 +21,8 @@ osaka,ML-DSA-44,256,10,180211,14.32,2.26
 osaka,ML-DSA-44,64,never,245529,14.32,2.99
 osaka,ML-DSA-65,256,never,130622,20.85,1.64
 osaka,ML-DSA-65,256,1000,131700,20.85,1.65
-osaka,ML-DSA-65,256,100,141404,20.85,1.77
-osaka,ML-DSA-65,256,10,238450,20.85,2.99
+osaka,ML-DSA-65,256,100,141405,20.85,1.77
+osaka,ML-DSA-65,256,10,238451,20.85,2.99
 osaka,ML-DSA-65,64,never,285786,20.85,3.48
 osaka,Falcon-1024,256,never,132578,2.16,1.66
 osaka,Falcon-1024,256,1000,132694,2.16,1.67
@@ -34,28 +34,28 @@ amsterdam,ECDSA,256,1000,250057,1.79,1.0
 amsterdam,ECDSA,256,100,250075,1.79,1.0
 amsterdam,ECDSA,256,10,250255,1.79,1.0
 amsterdam,ECDSA,64,never,253400,1.79,1.0
-amsterdam,Falcon-512,256,never,276961,8.81,1.11
-amsterdam,Falcon-512,256,1000,277208,8.81,1.11
-amsterdam,Falcon-512,256,100,279429,8.81,1.12
-amsterdam,Falcon-512,256,10,301641,8.81,1.21
-amsterdam,Falcon-512,64,never,361025,8.81,1.42
-amsterdam,LMS W4 h20,256,never,287510,1.06,1.15
-amsterdam,LMS W4 h20,256,1000,287551,1.06,1.15
-amsterdam,LMS W4 h20,256,100,287917,1.06,1.15
-amsterdam,LMS W4 h20,256,10,291581,1.06,1.17
-amsterdam,LMS W4 h20,64,never,403221,1.06,1.59
-amsterdam,ML-DSA-44,256,never,290965,95.97,1.16
-amsterdam,ML-DSA-44,256,1000,294998,95.97,1.18
-amsterdam,ML-DSA-44,256,100,331297,95.97,1.32
-amsterdam,ML-DSA-44,256,10,694287,95.97,2.77
-amsterdam,ML-DSA-44,64,never,417040,95.97,1.65
+amsterdam,Falcon-512,256,never,276961,8.85,1.11
+amsterdam,Falcon-512,256,1000,277209,8.85,1.11
+amsterdam,Falcon-512,256,100,279442,8.85,1.12
+amsterdam,Falcon-512,256,10,301764,8.85,1.21
+amsterdam,Falcon-512,64,never,361025,8.85,1.42
+amsterdam,LMS W4 h20,256,never,287510,1.11,1.15
+amsterdam,LMS W4 h20,256,1000,287553,1.11,1.15
+amsterdam,LMS W4 h20,256,100,287940,1.11,1.15
+amsterdam,LMS W4 h20,256,10,291803,1.11,1.17
+amsterdam,LMS W4 h20,64,never,403221,1.11,1.59
+amsterdam,ML-DSA-44,256,never,290965,96.0,1.16
+amsterdam,ML-DSA-44,256,1000,295000,96.0,1.18
+amsterdam,ML-DSA-44,256,100,331310,96.0,1.32
+amsterdam,ML-DSA-44,256,10,694409,96.0,2.77
+amsterdam,ML-DSA-44,64,never,417040,96.0,1.65
 amsterdam,ML-DSA-65,256,never,301070,140.09,1.2
 amsterdam,ML-DSA-65,256,1000,308373,140.09,1.23
 amsterdam,ML-DSA-65,256,100,374097,140.09,1.5
-amsterdam,ML-DSA-65,256,10,1031335,140.09,4.12
+amsterdam,ML-DSA-65,256,10,1031336,140.09,4.12
 amsterdam,ML-DSA-65,64,never,457460,140.09,1.81
-amsterdam,Falcon-1024,256,never,302983,8.6,1.21
-amsterdam,Falcon-1024,256,1000,303448,8.6,1.21
-amsterdam,Falcon-1024,256,100,307632,8.6,1.23
-amsterdam,Falcon-1024,256,10,349472,8.6,1.4
-amsterdam,Falcon-1024,64,never,465111,8.6,1.84
+amsterdam,Falcon-1024,256,never,302983,8.63,1.21
+amsterdam,Falcon-1024,256,1000,303449,8.63,1.21
+amsterdam,Falcon-1024,256,100,307644,8.63,1.23
+amsterdam,Falcon-1024,256,10,349596,8.63,1.4
+amsterdam,Falcon-1024,64,never,465111,8.63,1.84
