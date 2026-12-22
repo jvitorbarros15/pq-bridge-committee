@@ -137,6 +137,9 @@ def main():
                         checks[f"{name} ({r}): accepted once both halves are in"] = ch.call(gate, gsel["accepted(bytes32)"] + ROOT)[-1] == 1
                         row[f"two_tx_{r}"] = f"{g1}+{g2}"
                         ch.rpc("evm_revert", snap)
+                gcode = artifact(out, "Dual.sol", "DualQuorum")[0]
+                checks[f"{name}: a gate over the same bridge twice is refused"] = c.reverts(None, gcode + abi(fb, fb), err("BadGate()"))
+                checks[f"{name}: a second gate over bridges that name another gate is refused"] = c.reverts(None, gcode + abi(fb, lb), err("BadGate()"))
                 checks[f"{name}: one hash-based signature short is refused"] = c.reverts(gate, short, err("BelowThreshold()"))
                 shortf = gsel["submit(bytes32,bytes,bytes,bytes,bytes)"] + abi(ROOT, *half(range(tf - 1), sf[:-1]), *half(range(tl), sl))
                 checks[f"{name}: one lattice signature short is refused"] = c.reverts(gate, shortf, err("BelowThreshold()"))

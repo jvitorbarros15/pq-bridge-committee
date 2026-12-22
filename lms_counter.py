@@ -48,6 +48,12 @@ def main():
                 checks[f"{r}: counter bridge refuses a second digest at a leaf"] = ch.reverts(counter, submit(counter, 1), err("LeafReused()"))
                 ch.rpc("evm_revert", snap)
                 snap = ch.rpc("evm_snapshot")
+                one = sel["contribute(bytes32,bytes,bytes)"] + abi(ROOTS[0], ("b", bytes([3])), ("b", s[counter][3][0]))
+                ch.must(counter, one)
+                ok, _, _ = ch.send(counter, submit(counter, 0))
+                checks[f"{r}: a signature copied into contribute first does not block the full quorum"] = ok
+                ch.rpc("evm_revert", snap)
+                snap = ch.rpc("evm_snapshot")
                 for k in keys[:21]:
                     slot = keccak(keccak(k) + word(NEXT_LEAF_SLOT))
                     ch.rpc("anvil_setStorageAt", counter, "0x" + slot.hex(), "0x" + word(1).hex())

@@ -19,9 +19,10 @@ contract GatedLmsBridge is LmsBridge {
         emit CommitteeRotated(++epoch);
     }
 
-    /// Closes the bridge's own rotate, which one family's quorum alone could approve.
+    /// Installs a committee only in the constructor or for the gate, which closes the bridge's own
+    /// rotate (one family's quorum alone could approve it) and any later path to _setCommittee.
     function _install(bytes memory committee) internal override returns (uint256 n) {
-        if (msg.sig == this.rotate.selector) revert NotApproved();
+        if (address(this).code.length != 0 && msg.sender != gate) revert NotApproved();
         return super._install(committee);
     }
 }

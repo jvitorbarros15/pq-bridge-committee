@@ -41,8 +41,14 @@ contract LmsCounterBridge is BridgeBase {
             if (!LMS.verifyLMS(key, message, s)) revert BadSignature();
             bytes32 h = keccak256(key);
             uint256 q = uint32(bytes4(s[0:4]));
-            if (q < nextLeaf[h]) revert LeafReused();
-            nextLeaf[h] = q + 1;
+            uint256 next = nextLeaf[h];
+            if (q >= next) {
+                nextLeaf[h] = q + 1;
+            } else if (q + 1 != next || approvals[m] & (1 << id) == 0) {
+                // the last leaf may sign again only for a digest it was already recorded for, so a
+                // signature copied into contribute() ahead of the full quorum does not block it
+                revert LeafReused();
+            }
             seen |= 1 << id;
         }
     }
