@@ -74,7 +74,7 @@ The pattern, pointing at one failing step that the chain then rechecks, comes fr
 
 ## Rotation
 
-Replacing all 31 seats costs 13.24M gas to approve, 1.29M to install through the registry, 6.6M to register and finalize, and 254.9M to store the new expanded keys. The ECDSA equivalent is 0.20M and 0.23M.
+Replacing all 31 seats costs 13.24M gas to approve, 1.31M to install through the registry, 6.6M to register and finalize, and 254.9M to store the new expanded keys. The ECDSA equivalent is 0.20M and 0.23M.
 
 ## Sensitivity
 
@@ -98,21 +98,30 @@ Replacing all 31 seats costs 13.24M gas to approve, 1.29M to install through the
 - `lms_runs.py`: the LMS quorum at 200 and 1,000 optimizer runs (`lms_runs.csv`). SKALE's library does not compile at 5,000 runs or more; at 1,000 a 21-signature quorum costs 1.1% less.
 - `testnet_final.py`: a fifth Sepolia round on the final bridges and gate, reusing the verifiers and key contracts of earlier rounds: quorums of 21 for five schemes, 62 ML-DSA-65 keys through the registry before commit-reveal, with one dispute, a registry-backed rotation and batch, and the hybrid gate's joint rotation, 21 + 21 batch and execution (`testnet_final.csv`).
 - `testnet_registry.py`: a sixth Sepolia round on the registry with commit-reveal disputes: a wrong claim disputed by commit and reveal, a reveal from another address refused, and the true claim finalized (`testnet_registry.csv`).
+- `rotation_limit.py`: the least gas limit for the hybrid gate's joint rotation, found by bisection under both sets of rules, and the Sepolia attempt that ran out of gas repeated locally (`rotation_limit.csv`). Under Amsterdam the rotation needs a limit 18.7% above its receipt.
 - `Falcon.sol`, `Lms.sol`, `MlDsa.sol`, `falcon_signer.py`, `alternatives.py`: the other schemes, with 98 negative tests (first run about a minute, then keys are cached). `test_falcon_signer.py` checks the key transform against 200 NIST round-3 keys. `summary.py` derives `schemes.csv` from the other CSVs, and `fees.py` samples base fees from a public node.
 - `measure.py`, `bind.py` and `fuzz.py` (about 15 s each): the ML-DSA-65 results. 58 negative tests are listed in `negative_tests.csv`. They show that specific misuse fails; they are not a security proof.
 
-Tools expected in `C:/dev/qlink-tools`: Foundry v1.11.0; ZKNoxHQ/ETHDILITHIUM branch `mldsa-verity` at 742604e; skalenetwork/mldsa-solidity at 088fee2; skalenetwork/lms-solidity at a83e0d6; ZKNoxHQ/ETHFALCON branch `exp/pq-verifier-gas` at 78e591f, in `src/falcon8`. Build each verifier with its own `foundry.toml`, then run `forge build` here.
+## Setup
+
+The scripts look for their tools under `tools/` in this folder:
+
+- `tools/foundry`: Foundry v1.11.0 (`forge`, `anvil`, `cast`).
+- `tools/src`: the four verifiers. `vendor/verifiers.tar.gz` holds them at the pinned commits, with their submodules: ZKNoxHQ/ETHDILITHIUM `mldsa-verity` at 742604e (`zknox`), ZKNoxHQ/ETHFALCON `exp/pq-verifier-gas` at 78e591f (`falcon8`), skalenetwork/mldsa-solidity at 088fee2 (`skale`) and skalenetwork/lms-solidity at a83e0d6 (`lms`). All are MIT-licensed; their licenses are inside. Unpack with `mkdir -p tools && tar -xzf vendor/verifiers.tar.gz -C tools`. SHA-256 of the archive: `66ea9c0867019fc644549d8fadfd7dac8bd59ded9343e28ebb6c9bbafe3cc81a`.
+- `tools/build`: build outputs, created by `forge build`.
+
+Build each verifier with `forge build --offline src` in its folder, then run `forge build` here. Rebuilt from the archive, the four verifiers are byte-identical to the ones we measured; our own contracts differ only in the 32-byte metadata hash at the end of the bytecode, because the remapped paths changed, which leaves execution gas unchanged. `commits.py` also needs ZKNOX's earlier commits, checked out as `tools/src/zk-<commit>`. The Sepolia scripts keep the wallet and logs outside the repository, in `PQ_TESTNET` (default `C:/dev/qlink-tools/testnet`).
 
 ## Limits
 
 - Everything here is unaudited research code, and ZKNOX's branch changes daily. Results hold for the pinned commits.
 - `measure.py` deploys its bridge without the registry. The registry is used only at installation, so quorum cost does not change.
 - `execute` credits a balance in place of a real token transfer.
-- On Sepolia, batches, rotation and a committee of 31 ran for Falcon-512 only; other schemes ran single quorums of 21, through one public node.
+- On Sepolia, batches and rotation ran for Falcon-512, ML-DSA-65 and the hybrid gate, with committees of 31 for Falcon-512 and ML-DSA-65; the other schemes ran single quorums of 21, all through one public node.
 
 ## Security notes
 
-- Bridges accept a key contract only if its first byte is STOP (0x00). EIP-6780 still lets a contract be created, destroyed and replaced within one transaction; code that cannot run cannot do that. The Sepolia contracts predate this check.
+- Bridges accept a key contract only if its first byte is STOP (0x00). EIP-6780 still lets a contract be created, destroyed and replaced within one transaction; code that cannot run cannot do that. The bridges of the first two Sepolia rounds predate this check.
 - Every committee key here, including those behind the Sepolia contracts, comes from a public seed. Those contracts demonstrate cost only and hold nothing.
 
 ## Prior work
