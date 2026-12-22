@@ -124,14 +124,15 @@ class FalconSigner:
         self.basis = [[g, neg(f)], [G, neg(F)]]
         self.tree = None
 
-    def sign(self, message):
+    def sign(self, message, salt=None):
         sigma, sigmin, bound, length = PARAMS[self.n]
         if self.tree is None:
             self.basis_fft = [[fft(x) for x in row] for row in self.basis]
             self.tree = ffldl_fft([[fft(x) for x in row] for row in gram(self.basis)])
             _normalize(self.tree, sigma)
         rng = Stream(b"sign" + self.seed + message)
-        salt = rng(40)
+        drawn = rng(40)
+        salt = drawn if salt is None else salt
         point = hash_to_point(self.n, salt, message)
         (a, b), (c, d) = self.basis_fft
         p = fft(point)
