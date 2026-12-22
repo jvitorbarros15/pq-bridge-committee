@@ -121,7 +121,7 @@ Build each verifier with `forge build --offline src` in its folder, then run `fo
 
 ## Security notes
 
-- Bridges accept a key contract only if its first byte is STOP (0x00). EIP-6780 still lets a contract be created, destroyed and replaced within one transaction; code that cannot run cannot do that. The bridges of the first two Sepolia rounds predate this check.
+- Bridges accept a key contract only if its first byte is STOP (0x00). EIP-6780 still lets a contract be created, destroyed and replaced within one transaction; code that cannot run cannot do that. The contracts of the first four Sepolia rounds predate this check; rounds 5 and 6 use the final ones.
 - Every committee key here, including those behind the Sepolia contracts, comes from a public seed. Those contracts demonstrate cost only and hold nothing.
 
 ## Prior work
