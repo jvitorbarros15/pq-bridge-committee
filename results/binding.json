@@ -1,30 +1,34 @@
 {
- "registry_deployment_gas": 3574095,
- "register_gas_mean": 123987,
+ "registry_deployment_gas": 3666302,
+ "commit_gas": 44207,
+ "register_gas_mean": 124039,
  "finalize_gas_mean": 87848,
  "withdraw_gas": 28384,
  "challenge_gas_A_hat": [
-  558948,
-  615322
+  562138,
+  618512
  ],
  "challenge_gas_t1": [
-  243965,
-  243977
+  247136,
+  247136
  ],
  "challenge_gas_tr and layout": [
-  1205159,
-  1205159
+  1208345,
+  1208345
  ],
  "rotation_31_seats_through_registry": {
-  "approve": 13234264,
-  "install": 1304456,
-  "next_batch": 13238189
+  "approve": 13239496,
+  "install": 1305138,
+  "next_batch": 13237776
  },
  "checks": {
   "a wrong claim on an honest code pair does not block it": true,
   "same claim registered twice fails": true,
   "no part of an honest key can be challenged (3 keys x 37 parts)": true,
   "one wrong coefficient is caught in each of the 37 parts": true,
+  "a challenge without a commitment is refused": true,
+  "a reveal copied by another sender is refused": true,
+  "the committed challenger's reveal succeeds": true,
   "a challenge to a correct part of a wrong key fails": true,
   "half the bond is burned even if the author challenges first": true,
   "a revoked claim cannot be challenged again": true,

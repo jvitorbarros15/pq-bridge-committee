@@ -27,6 +27,7 @@ contract KeyRegistry {
     mapping(bytes32 => Entry) public entries; // by FIPS 204 key hash and code pair, so a wrong claim blocks nobody
     mapping(bytes32 => address[2]) private keys;
     mapping(address => uint256) public owed;
+    mapping(bytes32 => uint256) public committedAt; // challenge commitment => block
 
     event Registered(bytes32 indexed pkHash, address a, address b, bytes publicKey);
     event Revoked(bytes32 indexed pkHash, address a, address b, uint256 part);
@@ -37,6 +38,7 @@ contract KeyRegistry {
     error Closed();
     error PartIsCorrect();
     error TooEarly();
+    error NotCommitted();
 
     constructor(uint256 bond_, uint256 window_) {
         bond = bond_;
@@ -73,11 +75,19 @@ contract KeyRegistry {
         return part == 36 ? _headAndTrOk(a, b, pk) : _polyOk(a, b, pk, part);
     }
 
+    /// A challenger first commits to keccak256(abi.encode(challenger, a, b, keccak256(pk), part, salt)),
+    /// then reveals in a later block, so a copied challenge pays nobody but the one who committed.
+    function commit(bytes32 commitment) external {
+        if (committedAt[commitment] == 0) committedAt[commitment] = block.number;
+    }
+
     /// Pays half the bond to the challenger and burns the rest, so a false claim always costs its author.
-    function challenge(address a, address b, bytes calldata pk, uint256 part) external {
+    function challenge(address a, address b, bytes calldata pk, uint256 part, bytes32 salt) external {
         bytes32 pkHash = keccak256(pk);
         Entry storage e = entries[idOf(pkHash, a, b)];
         if (e.deadline == 0 || e.closed || block.timestamp > e.deadline) revert Closed();
+        uint256 at = committedAt[keccak256(abi.encode(msg.sender, a, b, pkHash, part, salt))];
+        if (at == 0 || at >= block.number) revert NotCommitted();
         if (partIsCorrect(a, b, pk, part)) revert PartIsCorrect();
         e.closed = true;
         emit Revoked(pkHash, a, b, part);

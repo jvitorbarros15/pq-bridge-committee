@@ -9,7 +9,7 @@ import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
-from measure import N, NULL_KEY, OUT, TOOLS, Chain, Signer, abi, artifact, code_contract, committee, expand, forge, keccak, write
+from measure import N, NULL_KEY, OUT, SENDER, TOOLS, Chain, Signer, abi, artifact, code_contract, committee, expand, forge, keccak, write
 
 WINDOW, BOND, PARTS = 86400, 10**18, 37
 
@@ -27,10 +27,19 @@ def main(fork="osaka"):
         deploy, reg = chain.must(None, code + abi(BOND, WINDOW))
         store = lambda blob: tuple(chain.must(None, code_contract(x))[1] for x in (blob[:19056], blob[19056:]))
         err = lambda e: keccak(e.encode())[:4]
-        E = {e: err(e) for e in ("PartIsCorrect()", "Closed()", "TooEarly()", "Exists()", "BadLength()", "NotApproved()")}
+        E = {e: err(e) for e in ("PartIsCorrect()", "Closed()", "TooEarly()", "Exists()", "BadLength()", "NotApproved()", "NotCommitted()")}
+        SENDER_WORD = int(SENDER, 16)
         reg_data = lambda pk, pair: sel["register(bytes,address,address)"] + abi(("b", pk), *pair)
         register = lambda pk, pair: chain.send(reg, reg_data(pk, pair), value=BOND)
-        challenge = lambda pk, pair, part: sel["challenge(address,address,bytes,uint256)"] + abi(*pair, ("b", pk), part)
+        salt = keccak(b"salt")
+
+        def challenge(pk, pair, part, committed=True):
+            """Commits in its own block, then returns the reveal."""
+            if committed:
+                c = keccak(abi(SENDER_WORD, *pair, keccak(pk), part, salt))
+                chain.must(reg, sel["commit(bytes32)"] + c)
+                chain.rpc("evm_mine")
+            return sel["challenge(address,address,bytes,uint256,bytes32)"] + abi(*pair, ("b", pk), part, salt)
         finalize = lambda h, pair: sel["finalize(bytes32,address,address)"] + abi(h, *pair)
         balance = lambda who: int(chain.rpc("eth_getBalance", who, "latest"), 16)
 
@@ -60,6 +69,19 @@ def main(fork="osaka"):
                 burned &= balance("0x" + "0" * 36 + "dead") - dead == BOND // 2 and held - balance(reg) == BOND
                 rows.append({"part": part, "kind": "A_hat" if part < 30 else "t1" if part < 36 else "tr and layout", "challenge_gas": cost})
             checks["one wrong coefficient is caught in each of the 37 parts"] = caught
+            pair = store(corrupt(expand(signers[0].pk), 5))
+            assert register(signers[0].pk, pair)[0]
+            checks["a challenge without a commitment is refused"] = chain.reverts(reg, challenge(signers[0].pk, pair, 5, committed=False), E["NotCommitted()"])
+            reveal = challenge(signers[0].pk, pair, 5)
+            other = "0x" + "11" * 20
+            try:
+                chain.rpc("eth_call", {"from": other, "to": reg, "data": "0x" + reveal.hex()}, "latest")
+                copied = False
+            except RuntimeError as e:
+                copied = E["NotCommitted()"].hex() in str(e)
+            checks["a reveal copied by another sender is refused"] = copied
+            commit_gas = chain.must(reg, sel["commit(bytes32)"] + keccak(b"another commitment"))[0]
+            checks["the committed challenger's reveal succeeds"] = chain.send(reg, reveal)[0]
             checks["a challenge to a correct part of a wrong key fails"] = only
             checks["half the bond is burned even if the author challenges first"] = burned
             checks["a revoked claim cannot be challenged again"] = chain.reverts(reg, challenge(signers[0].pk, pair, 36), E["Closed()"])
@@ -117,7 +139,7 @@ def main(fork="osaka"):
         tag = "" if fork == "osaka" else "_" + fork
         write(f"challenge{tag}.csv", rows)
         by = lambda k: [r["challenge_gas"] for r in rows if r["kind"] == k]
-        summary = {"registry_deployment_gas": deploy, "register_gas_mean": sum(g for _, g, _ in gas) // N, "finalize_gas_mean": sum(final_gas) // N, "withdraw_gas": withdraw,
+        summary = {"registry_deployment_gas": deploy, "commit_gas": commit_gas, "register_gas_mean": sum(g for _, g, _ in gas) // N, "finalize_gas_mean": sum(final_gas) // N, "withdraw_gas": withdraw,
                    **{f"challenge_gas_{k}": [min(by(k)), max(by(k))] for k in ("A_hat", "t1", "tr and layout")},
                    "rotation_31_seats_through_registry": {"approve": approve, "install": install, "next_batch": after}, "checks": checks}
         json.dump(summary, open(OUT / f"binding{tag}.json", "w"), indent=1)

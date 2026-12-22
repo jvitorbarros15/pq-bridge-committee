@@ -52,15 +52,16 @@ ZKNOX's verifier trusts the expanded key it is given and says the caller must bi
 | Per signer | Gas |
 |---|---:|
 | Expanded key storage (ZKNOX format) | 8,223,831 |
-| Register and finalize, on top of storage | 211,835 |
-| Challenge: one polynomial of A | 558,948 to 615,322 |
-| Challenge: one polynomial of t1 | about 243,970 |
-| Challenge: tr and layout | 1,205,159 |
+| Register and finalize, on top of storage | 211,887 |
+| Commit to a challenge | 44,207 |
+| Challenge: one polynomial of A | 562,138 to 618,512 |
+| Challenge: one polynomial of t1 | 247,136 |
+| Challenge: tr and layout | 1,208,345 |
 | Full on-chain expansion including storage (SKALE format) | 13,961,706 |
 
-Finalizing credits the bond, which the supplier withdraws. Under Amsterdam rules (`bind.py amsterdam`), register and finalize costs 576,722. Registration also requires both code contracts to start with STOP, since disputes cover only the bytes after it.
+Finalizing credits the bond, which the supplier withdraws. Under Amsterdam rules (`bind.py amsterdam`), register and finalize costs 576,774. Registration also requires both code contracts to start with STOP, since disputes cover only the bytes after it. A challenger first commits to a hash of its address, the challenge arguments and a salt, and reveals in a later block, so a copied challenge from another address is refused. The Sepolia rounds ran the registry before commit-reveal was added.
 
-Tests: `bind.py` runs 18 checks under each rule set, including a full 21-of-31 rotation through the registry with the real verifier. `fuzz.py` found no false alarm in 5,550 parts of 150 random keys, and all 3,000 random bit flips were caught in the right part and in no other part tried.
+Tests: `bind.py` runs 21 checks under each rule set, including a full 21-of-31 rotation through the registry with the real verifier. `fuzz.py` found no false alarm in 5,550 parts of 150 random keys, and all 3,000 random bit flips were caught in the right part and in no other part tried.
 
 What it does not do:
 
@@ -89,7 +90,7 @@ Replacing all 31 seats costs 13.24M gas to approve, 1.29M to install through the
 - `testnet.py`: the quorums and one registry dispute as real Sepolia transactions, with committees of 21. `rehearse` runs them on a local fork; `send` publishes them. The wallet key and transaction logs stay in `C:/dev/qlink-tools/testnet`. Published on 21 December 2026 from `0x48C9B7E79F919600235f30905256E3accC3a32a4`: 129 transactions, each with the gas of the rehearsal (`testnet.csv` has the hashes).
 - `testnet_extra.py`: a second Sepolia round of 68 transactions from the same wallet: a 21-of-31 Falcon-512 committee approves a rotation to 31 new keys, the new committee approves a batch of 256 messages, two are executed, and 7 checks pass (`testnet_extra.csv`).
 - `dual.py`, `src/Dual.sol`: a gate that accepts a root only when a Falcon-512 quorum and an LMS quorum both accepted it. Thresholds 21 of 31 and 11 of 21 per family (the contracts are the same whether one member holds both keys or each family has its own members), under current and upcoming rules, with 60 checks (`dual.csv`). Messages name the gate as destination and only the gate executes them. The bridges behind the gate (`src/GatedFalcon.sol`, `src/GatedLms.sol`) take a new committee only from the gate, and the gate rotates both halves only when both quorums approved; it also skips a half that is already accepted. The hybrid committee is rotated to 31 new members in the test. `testnet_dual.py` ran both forms on Sepolia in 8 transactions (`testnet_dual.csv`) with the earlier gate of commit 9fa1b0e in the public repository, which had neither the joint rotation nor the skip; the hybrid quorum used 16,957,093 gas in one transaction.
-- `testnet_mldsa.py`: a third Sepolia round of 210 transactions: 62 ML-DSA-65 keys approved by hash, of which 61 were registered and finalized here (82 halves of 41 new keys; the other expansions came from the first round), a 21-of-31 committee rotating to 31 new keys, a batch of 256 and two executions, 8 checks (`testnet_mldsa.csv`).
+- `testnet_mldsa.py`: a fourth Sepolia round of 210 transactions: 62 ML-DSA-65 keys approved by hash, of which 61 were registered and finalized here (82 halves of 41 new keys; the other expansions came from the first round), a 21-of-31 committee rotating to 31 new keys, a batch of 256 and two executions, 8 checks (`testnet_mldsa.csv`).
 - `batch_full.py`: executes all 256 messages of a batch under current and upcoming rules (`execute_full.csv`). `amortize.py`: gas per executed message with rotation spread over batches (`amortization.csv`). `partial.py`: the same when only 1, 3 or 10 of the 31 members are replaced (`partial_rotation.csv`).
 - `variance.py`: quorum gas over 10 random roots per scheme (`variance.csv`), a call trace of one quorum per scheme split into calldata, external calls and bridge code (`breakdown.csv`), and 21 ML-DSA-87 signatures as 11 + 10 through `contribute` (`contribute.csv`), with 6 checks. `trace_mldsa65.py` adds the ML-DSA-65 row to `breakdown.csv`.
 - `lms_counter.py`, `src/LmsCounter.sol`: an LMS bridge that keeps one leaf counter per key instead of a digest per leaf, against the digest version on the same roots (`lms_counter.csv`), with 8 checks.
