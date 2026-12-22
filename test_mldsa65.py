@@ -4,7 +4,7 @@ from pathlib import Path
 
 from mldsa65 import expand
 
-KAT = Path("C:/dev/qlink-tools/src/zknox/test/KAT")
+KAT = Path(__file__).resolve().parent / "tools/src/zknox/test/KAT"
 raw = lambda x: bytes.fromhex(x.removeprefix("0x"))
 for name, size, files in (("ML-DSA-44", 1312, ["noble44"]), ("ML-DSA-65", 1952, ["mldsa65_vectors", "noble65"]), ("ML-DSA-87", 2592, ["mldsa87_vectors", "noble87"])):
     keys = {}

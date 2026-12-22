@@ -15,7 +15,7 @@ from pathlib import Path
 
 from mldsa65 import Signer, expand
 
-TOOLS = Path("C:/dev/qlink-tools")
+TOOLS = Path(__file__).resolve().parent / "tools"   # tools/src: verifiers from vendor/; tools/build: outputs
 CAP = 1 << 24                    # EIP-7825
 N = 31
 SENDER = "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"  # Anvil's public test account

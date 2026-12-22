@@ -6,6 +6,7 @@ python testnet.py send       publish the same transactions; can be stopped and s
 """
 import hashlib
 import json
+import os
 import re
 import secrets
 import subprocess
@@ -13,13 +14,14 @@ import sys
 import time
 import urllib.request
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 
 from alternatives import FALCON, LMS, MLDSA, bytes_array, falcon_committee, key_of, lms, sign
 from bind import corrupt
 from measure import CAP, TOOLS, Signer, abi, artifact, cast, code_contract, committee, keccak, pairs, write
 
 PUBLIC = "https://ethereum-sepolia-rpc.publicnode.com"
-HOME = TOOLS / "testnet"            # outside the repository and outside synced folders
+HOME = Path(os.environ.get("PQ_TESTNET", "C:/dev/qlink-tools/testnet"))  # wallet and logs: outside the repository and synced folders
 CHAIN_ID, K = 11155111, 21
 TIP, MAX_FEE = 10**6, 5 * 10**7     # wei per gas; 0.05 gwei is the most this script ever offers
 BOND, WINDOW = 1000, 900

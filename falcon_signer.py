@@ -13,8 +13,9 @@ from pathlib import Path
 
 import numpy as np
 
-REPO = Path("C:/dev/qlink-tools/src/falcon8")
-CACHE = Path("C:/dev/qlink-tools/build/falcon-keys")
+TOOLS = Path(__file__).resolve().parent / "tools"
+REPO = TOOLS / "src/falcon8"
+CACHE = TOOLS / "build/falcon-keys"
 Q = 12289
 PARAMS = {512: (165.7366171829776, 1.2778336969128337, 34034726, 666), 1024: (168.38857144654395, 1.298280334344292, 70265242, 1280)}
 

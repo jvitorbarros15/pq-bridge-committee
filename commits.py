@@ -1,6 +1,6 @@
 """21-of-31 quorum cost across versions of ZKNOX's verifier. Usage: python commits.py
 
-Each version is a git worktree at C:/dev/qlink-tools/src/zk-<commit>, built with its own settings.
+Each version is a git worktree at tools/src/zk-<commit>, built with its own settings.
 """
 import hashlib
 import subprocess
