@@ -65,7 +65,7 @@ Tests: `bind.py` runs 21 checks under each rule set, including a full 21-of-31 r
 
 What it does not do:
 
-- It needs at least one honest party that recomputes each expansion and gets a challenge included before the window closes. Half the bond is burned, so the author of a false claim always loses something, but a searcher can still take the challenger's half.
+- It needs at least one honest party that recomputes each expansion and gets a challenge included before the window closes. Half the bond is burned, so the author of a false claim always loses something, Commit-reveal stops blind copying of a pending challenge, but a searcher that checks expansions itself, or commits to every part in advance, can still take the challenger's half.
 - The window (one day in the tests) delays every rotation. Emergency replacement needs standby keys registered in advance.
 - It assumes deployed code cannot change, which holds where EIP-6780 is active.
 - It does not judge the FIPS 204 key. An owner can choose a well-formed key with t1 = 0, for which anyone can sign; `bind.py` demonstrates it. This is equivalent to publishing a secret key.
@@ -96,7 +96,8 @@ Replacing all 31 seats costs 13.24M gas to approve, 1.29M to install through the
 - `lms_counter.py`, `src/LmsCounter.sol`: an LMS bridge that keeps one leaf counter per key instead of a digest per leaf, against the digest version on the same roots (`lms_counter.csv`), with 8 checks.
 - `grind.py`: worst-case quorum gas when signers choose their randomness: every Falcon signature uses the dearest of 2^14 salts and every LMS signature the dearest of 2^16 randomizers (`grind.csv`). Falcon-1024 at 25 signatures fits by about 21k gas at this search effort; a longer search would likely cross the cap.
 - `lms_runs.py`: the LMS quorum at 200 and 1,000 optimizer runs (`lms_runs.csv`). SKALE's library does not compile at 5,000 runs or more; at 1,000 a 21-signature quorum costs 1.1% less.
-- `testnet_final.py`: a fifth Sepolia round on the final contracts, reusing the verifiers and key contracts of earlier rounds: quorums of 21 for five schemes, 62 ML-DSA-65 keys through the final registry with one dispute, a registry-backed rotation and batch, and the hybrid gate's joint rotation, 21 + 21 batch and execution (`testnet_final.csv`).
+- `testnet_final.py`: a fifth Sepolia round on the final bridges and gate, reusing the verifiers and key contracts of earlier rounds: quorums of 21 for five schemes, 62 ML-DSA-65 keys through the registry before commit-reveal, with one dispute, a registry-backed rotation and batch, and the hybrid gate's joint rotation, 21 + 21 batch and execution (`testnet_final.csv`).
+- `testnet_registry.py`: a sixth Sepolia round on the registry with commit-reveal disputes: a wrong claim disputed by commit and reveal, a reveal from another address refused, and the true claim finalized (`testnet_registry.csv`).
 - `Falcon.sol`, `Lms.sol`, `MlDsa.sol`, `falcon_signer.py`, `alternatives.py`: the other schemes, with 98 negative tests (first run about a minute, then keys are cached). `test_falcon_signer.py` checks the key transform against 200 NIST round-3 keys. `summary.py` derives `schemes.csv` from the other CSVs, and `fees.py` samples base fees from a public node.
 - `measure.py`, `bind.py` and `fuzz.py` (about 15 s each): the ML-DSA-65 results. 58 negative tests are listed in `negative_tests.csv`. They show that specific misuse fails; they are not a security proof.
 
