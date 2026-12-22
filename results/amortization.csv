@@ -1,0 +1,61 @@
+rules,scheme,executed,batches_per_rotation,gas_per_message,rotation_in_quorums,times_ecdsa
+osaka,ECDSA,256,never,79695,2.11,1.0
+osaka,ECDSA,256,1000,79696,2.11,1.0
+osaka,ECDSA,256,100,79711,2.11,1.0
+osaka,ECDSA,256,10,79862,2.11,1.0
+osaka,ECDSA,64,never,82078,2.11,1.0
+osaka,Falcon-512,256,never,106557,2.26,1.34
+osaka,Falcon-512,256,1000,106619,2.26,1.34
+osaka,Falcon-512,256,100,107182,2.26,1.34
+osaka,Falcon-512,256,10,112805,2.26,1.41
+osaka,Falcon-512,64,never,189526,2.26,2.31
+osaka,LMS W4 h20,256,never,109930,1.07,1.38
+osaka,LMS W4 h20,256,1000,109963,1.07,1.38
+osaka,LMS W4 h20,256,100,110262,1.07,1.38
+osaka,LMS W4 h20,256,10,113258,1.07,1.42
+osaka,LMS W4 h20,64,never,203018,1.07,2.47
+osaka,ML-DSA-44,256,never,120557,14.32,1.51
+osaka,ML-DSA-44,256,1000,121154,14.32,1.52
+osaka,ML-DSA-44,256,100,126523,14.32,1.59
+osaka,ML-DSA-44,256,10,180211,14.32,2.26
+osaka,ML-DSA-44,64,never,245529,14.32,2.99
+osaka,ML-DSA-65,256,never,130622,20.85,1.64
+osaka,ML-DSA-65,256,1000,131700,20.85,1.65
+osaka,ML-DSA-65,256,100,141404,20.85,1.77
+osaka,ML-DSA-65,256,10,238450,20.85,2.99
+osaka,ML-DSA-65,64,never,285786,20.85,3.48
+osaka,Falcon-1024,256,never,132578,2.16,1.66
+osaka,Falcon-1024,256,1000,132694,2.16,1.67
+osaka,Falcon-1024,256,100,133738,2.16,1.68
+osaka,Falcon-1024,256,10,144175,2.16,1.81
+osaka,Falcon-1024,64,never,293613,2.16,3.58
+amsterdam,ECDSA,256,never,250055,1.79,1.0
+amsterdam,ECDSA,256,1000,250057,1.79,1.0
+amsterdam,ECDSA,256,100,250075,1.79,1.0
+amsterdam,ECDSA,256,10,250255,1.79,1.0
+amsterdam,ECDSA,64,never,253400,1.79,1.0
+amsterdam,Falcon-512,256,never,276961,8.81,1.11
+amsterdam,Falcon-512,256,1000,277208,8.81,1.11
+amsterdam,Falcon-512,256,100,279429,8.81,1.12
+amsterdam,Falcon-512,256,10,301641,8.81,1.21
+amsterdam,Falcon-512,64,never,361025,8.81,1.42
+amsterdam,LMS W4 h20,256,never,287510,1.06,1.15
+amsterdam,LMS W4 h20,256,1000,287551,1.06,1.15
+amsterdam,LMS W4 h20,256,100,287917,1.06,1.15
+amsterdam,LMS W4 h20,256,10,291581,1.06,1.17
+amsterdam,LMS W4 h20,64,never,403221,1.06,1.59
+amsterdam,ML-DSA-44,256,never,290965,95.97,1.16
+amsterdam,ML-DSA-44,256,1000,294998,95.97,1.18
+amsterdam,ML-DSA-44,256,100,331297,95.97,1.32
+amsterdam,ML-DSA-44,256,10,694287,95.97,2.77
+amsterdam,ML-DSA-44,64,never,417040,95.97,1.65
+amsterdam,ML-DSA-65,256,never,301070,140.08,1.2
+amsterdam,ML-DSA-65,256,1000,308373,140.08,1.23
+amsterdam,ML-DSA-65,256,100,374096,140.08,1.5
+amsterdam,ML-DSA-65,256,10,1031329,140.08,4.12
+amsterdam,ML-DSA-65,64,never,457460,140.08,1.81
+amsterdam,Falcon-1024,256,never,302983,8.6,1.21
+amsterdam,Falcon-1024,256,1000,303448,8.6,1.21
+amsterdam,Falcon-1024,256,100,307632,8.6,1.23
+amsterdam,Falcon-1024,256,10,349472,8.6,1.4
+amsterdam,Falcon-1024,64,never,465111,8.6,1.84
