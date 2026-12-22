@@ -52,15 +52,15 @@ ZKNOX's verifier trusts the expanded key it is given and says the caller must bi
 | Per signer | Gas |
 |---|---:|
 | Expanded key storage (ZKNOX format) | 8,223,831 |
-| Register and finalize, on top of storage | 211,499 |
+| Register and finalize, on top of storage | 211,835 |
 | Challenge: one polynomial of A | 558,948 to 615,322 |
 | Challenge: one polynomial of t1 | about 243,970 |
 | Challenge: tr and layout | 1,205,159 |
 | Full on-chain expansion including storage (SKALE format) | 13,961,706 |
 
-Finalizing credits the bond, which the supplier withdraws. Under Amsterdam rules (`bind.py amsterdam`), register and finalize costs 576,186.
+Finalizing credits the bond, which the supplier withdraws. Under Amsterdam rules (`bind.py amsterdam`), register and finalize costs 576,722. Registration also requires both code contracts to start with STOP, since disputes cover only the bytes after it.
 
-Tests: `bind.py` runs 17 checks under each rule set, including a full 21-of-31 rotation through the registry with the real verifier. `fuzz.py` found no false alarm in 5,550 parts of 150 random keys, and all 3,000 random bit flips were caught in the right part and in no other part tried.
+Tests: `bind.py` runs 18 checks under each rule set, including a full 21-of-31 rotation through the registry with the real verifier. `fuzz.py` found no false alarm in 5,550 parts of 150 random keys, and all 3,000 random bit flips were caught in the right part and in no other part tried.
 
 What it does not do:
 

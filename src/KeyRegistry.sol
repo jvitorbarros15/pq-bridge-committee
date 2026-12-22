@@ -54,7 +54,8 @@ contract KeyRegistry {
     }
 
     function register(bytes calldata pk, address a, address b) external payable {
-        if (msg.value != bond || pk.length != 1952 || a.code.length != HALF + 1 || b.code.length != HALF + 1) {
+        if (msg.value != bond || pk.length != 1952 || a.code.length != HALF + 1 || b.code.length != HALF + 1
+            || !_startsWithStop(a) || !_startsWithStop(b)) {
             revert Invalid();
         }
         bytes32 pkHash = keccak256(pk);
@@ -104,6 +105,17 @@ contract KeyRegistry {
     function _pay(address to, uint256 amount) private {
         (bool ok,) = to.call{value: amount}("");
         if (!ok) revert Invalid();
+    }
+
+    /// Disputes cover only the 38,112 bytes after the first, so the STOP prefix that bridges require
+    /// is checked here; otherwise a correct expansion behind runnable code could be finalized first
+    /// and leave the key unusable.
+    function _startsWithStop(address x) private view returns (bool ok) {
+        assembly ("memory-safe") {
+            let p := mload(0x40)
+            extcodecopy(x, p, 0, 1)
+            ok := iszero(byte(0, mload(p)))
+        }
     }
 
     function _codeHash(address a, address b) private view returns (bytes32) {

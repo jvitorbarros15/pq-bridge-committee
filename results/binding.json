@@ -1,6 +1,6 @@
 {
- "registry_deployment_gas": 3562399,
- "register_gas_mean": 123651,
+ "registry_deployment_gas": 3574095,
+ "register_gas_mean": 123987,
  "finalize_gas_mean": 87848,
  "withdraw_gas": 28384,
  "challenge_gas_A_hat": [
@@ -16,9 +16,9 @@
   1205159
  ],
  "rotation_31_seats_through_registry": {
-  "approve": 13240265,
+  "approve": 13234264,
   "install": 1304456,
-  "next_batch": 13238802
+  "next_batch": 13238189
  },
  "checks": {
   "a wrong claim on an honest code pair does not block it": true,
@@ -29,6 +29,7 @@
   "half the bond is burned even if the author challenges first": true,
   "a revoked claim cannot be challenged again": true,
   "the forgeable null expansion is caught": true,
+  "code without the STOP prefix cannot be registered": true,
   "no finalization inside the window": true,
   "a bridge refuses keys that are not final": true,
   "a sound expansion of the weak key t1 = 0 passes every part": true,

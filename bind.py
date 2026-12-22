@@ -66,6 +66,9 @@ def main(fork="osaka"):
             null = store(NULL_KEY)
             assert register(signers[2].pk, null)[0]
             checks["the forgeable null expansion is caught"] = chain.send(reg, challenge(signers[2].pk, null, 0))[0]
+            init = code_contract(expand(signers[3].pk)[:19056])
+            stopless = (chain.must(None, init[:14] + b"\x5b" + init[15:])[1], pairs_[3][1])   # JUMPDEST in place of STOP
+            checks["code without the STOP prefix cannot be registered"] = not register(signers[3].pk, stopless)[0]
             checks["no finalization inside the window"] = chain.reverts(reg, finalize(hashes[0], pairs_[0]), E["TooEarly()"])
 
             # real verifier behind a bridge that resolves keys through the registry
