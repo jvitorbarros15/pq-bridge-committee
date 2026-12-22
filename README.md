@@ -4,7 +4,7 @@ Code, contracts and raw results for the paper "Post-Quantum Bridge Committees on
 
 Questions: does a post-quantum bridge quorum fit in one Ethereum transaction under the 2^24 = 16,777,216 gas cap (EIP-7825), what decides it, and what does it take to install the keys safely?
 
-All figures are `gasUsed` from receipts on a local Anvil chain with Osaka rules. "Fits" means a chain that enforces the cap accepted the transaction with a 2^24 gas limit.
+Figures are `gasUsed` from receipts on a local Anvil chain with Osaka rules unless marked Amsterdam or Sepolia; the `testnet*.py` scripts ran six rounds on Sepolia. "Fits" means a chain that enforces the cap accepted the transaction with a 2^24 gas limit.
 
 ## Comparison (`schemes.csv`)
 
@@ -59,7 +59,7 @@ ZKNOX's verifier trusts the expanded key it is given and says the caller must bi
 | Challenge: tr and layout | 1,208,345 |
 | Full on-chain expansion including storage (SKALE format) | 13,961,706 |
 
-Finalizing credits the bond, which the supplier withdraws. Under Amsterdam rules (`bind.py amsterdam`), register and finalize costs 576,774. Registration also requires both code contracts to start with STOP, since disputes cover only the bytes after it. A challenger first commits to a hash of its address, the challenge arguments and a salt, and reveals in a later block, so a copied challenge from another address is refused. The Sepolia rounds ran the registry before commit-reveal was added.
+Finalizing credits the bond, which the supplier withdraws. Under Amsterdam rules (`bind.py amsterdam`), register and finalize costs 576,774. Registration also requires both code contracts to start with STOP, since disputes cover only the bytes after it. A challenger first commits to a hash of its address, the challenge arguments and a salt, and reveals in a later block, so a copied challenge from another address is refused. The sixth Sepolia round runs this registry; the earlier rounds ran it before commit-reveal was added.
 
 Tests: `bind.py` runs 21 checks under each rule set, including a full 21-of-31 rotation through the registry with the real verifier. `fuzz.py` found no false alarm in 5,550 parts of 150 random keys, and all 3,000 random bit flips were caught in the right part and in no other part tried.
 
