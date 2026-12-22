@@ -19,7 +19,7 @@ contract LmsBridge is BridgeBase {
         _setCommittee(committee, t);
     }
 
-    function _install(bytes memory committee) internal override returns (uint256 n) {
+    function _install(bytes memory committee) internal virtual override returns (uint256 n) {
         bytes[] memory c = abi.decode(committee, (bytes[]));
         n = c.length;
         delete keys;

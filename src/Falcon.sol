@@ -20,7 +20,7 @@ contract FalconBridge is BridgeBase {
     /// The committee is a list of packed-key hashes and the contracts that hold those keys, so signers
     /// approve keys and not addresses. A packed key is an invertible transform of the standard one, so
     /// every canonical value is some Falcon key. Only the range of its 16-bit fields needs checking.
-    function _install(bytes memory committee) internal override returns (uint256) {
+    function _install(bytes memory committee) internal virtual override returns (uint256) {
         (bytes32[] memory h, address[] memory c) = abi.decode(committee, (bytes32[], address[]));
         if (h.length != c.length) revert BadLength();
         uint256 n = size;
