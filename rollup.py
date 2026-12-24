@@ -3,7 +3,7 @@
 The committee is built on a local chain with Base's chain id. Its state (code and storage) is then passed
 to a public Base node as an override of eth_estimateGas, so the node runs the real quorum under its own rules;
 nothing is published. The data fee comes from the rollup's price oracle, called at one block a day for a year.
-Usage: python rollup.py fees, then python rollup.py
+Usage: python rollup.py fees, then python rollup.py, then python rollup.py cap
 """
 import csv
 import hashlib
@@ -155,8 +155,37 @@ def cap():
     """The node's own answer to a call that burns more than any transaction may use."""
     burner = "0x" + "aa" * 20
     r = rpc("eth_estimateGas", {"from": SENDER, "to": burner, "data": "0x"}, "latest", {burner: {"code": "0x5b5f56"}})
-    print("endless loop on Base:", r)
-    return str(CAP) in str(r)
+    assert str(CAP) in str(r), r
+    return r["message"]
+
+
+def limit():
+    """ML-DSA-87 at growing sizes on Base, each with the same call carrying one altered signature, next to the node's own cap."""
+    global SCHEMES
+    SCHEMES = [s := "ML-DSA-87"]
+    sel = artifact(TOOLS / "build/out", "Bridge.sol", "EcdsaBridge")[1]
+    c, rows = Chain(8695, False), []
+    try:
+        c.rpc("anvil_setChainId", ID)
+        with ProcessPoolExecutor(6) as pool:
+            keys = {s: [k for k, _ in pool.map(key_of, [(s, i) for i in range(N)])]}
+            at = Local(c, keys, [])
+            digest = c.call(at.bridge[s], sel["digest(bytes32)"] + ROOT)
+            sigs = [x[0] for x in pool.map(sign, [(s, i, [digest]) for i in range(T)])]
+        for k in range(16, T + 1):
+            pack = lambda x: sel["contribute(bytes32,bytes,bytes)"] + abi(ROOT, ("b", bytes(range(k))), ("b", b"".join(x)))
+            data, bad = pack(sigs[:k]), pack([sigs[0][:100] + bytes([sigs[0][100] ^ 1]) + sigs[0][101:], *sigs[1:k]])
+            snap = c.rpc("evm_snapshot")
+            _, local, _ = c.send(at.bridge[s], data)
+            c.rpc("evm_revert", snap)
+            state = at.override(s, data)
+            gas, error = on_base(at.bridge[s], data, state)
+            rows.append({"scheme": s, "signatures": k, "gas_local": local, "gas_base_estimate": gas, "error": error, "altered_signature": on_base(at.bridge[s], bad, state)[1] or "ACCEPTED"})
+            print(rows[-1], flush=True)
+    finally:
+        c.proc.kill()
+    rows.append({"scheme": "endless loop", "signatures": "", "gas_local": "", "gas_base_estimate": "", "error": cap(), "altered_signature": ""})
+    write("rollup_cap.csv", rows)
 
 
 def fees():
@@ -199,7 +228,9 @@ def summary(rows, fee):
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["fees"]:
-        assert cap()
+        cap()
         fees()
+    elif sys.argv[1:] == ["cap"]:
+        limit()
     else:
         main()
