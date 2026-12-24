@@ -1,0 +1,145 @@
+token,rules,scheme,recipient,batches_per_rotation,execute,gas_per_message,times_ecdsa
+USDC,osaka,ECDSA,new,never,101925,102720,1.0
+USDC,osaka,ECDSA,new,1000,101925,102721,1.0
+USDC,osaka,ECDSA,new,100,101925,102736,1.0
+USDC,osaka,ECDSA,new,10,101925,102887,1.0
+USDC,osaka,ECDSA,recurring,never,84842,85636,1.0
+USDC,osaka,ECDSA,recurring,100,84842,85653,1.0
+USDC,osaka,Falcon-512,new,never,101925,129582,1.26
+USDC,osaka,Falcon-512,new,1000,101925,129644,1.26
+USDC,osaka,Falcon-512,new,100,101925,130207,1.27
+USDC,osaka,Falcon-512,new,10,101925,135830,1.32
+USDC,osaka,Falcon-512,recurring,never,84842,112498,1.31
+USDC,osaka,Falcon-512,recurring,100,84842,113123,1.32
+USDC,osaka,LMS W4 h20,new,never,101925,132955,1.29
+USDC,osaka,LMS W4 h20,new,1000,101925,132988,1.29
+USDC,osaka,LMS W4 h20,new,100,101925,133287,1.3
+USDC,osaka,LMS W4 h20,new,10,101925,136283,1.32
+USDC,osaka,LMS W4 h20,recurring,never,84842,115871,1.35
+USDC,osaka,LMS W4 h20,recurring,100,84842,116204,1.36
+USDC,osaka,ML-DSA-44,new,never,101925,143582,1.4
+USDC,osaka,ML-DSA-44,new,1000,101925,144179,1.4
+USDC,osaka,ML-DSA-44,new,100,101925,149548,1.46
+USDC,osaka,ML-DSA-44,new,10,101925,203236,1.98
+USDC,osaka,ML-DSA-44,recurring,never,84842,126499,1.48
+USDC,osaka,ML-DSA-44,recurring,100,84842,132464,1.55
+USDC,osaka,ML-DSA-65,new,never,101925,153647,1.5
+USDC,osaka,ML-DSA-65,new,1000,101925,154725,1.51
+USDC,osaka,ML-DSA-65,new,100,101925,164430,1.6
+USDC,osaka,ML-DSA-65,new,10,101925,261479,2.54
+USDC,osaka,ML-DSA-65,recurring,never,84842,136563,1.59
+USDC,osaka,ML-DSA-65,recurring,100,84842,147346,1.72
+USDC,osaka,Falcon-1024,new,never,101925,155603,1.51
+USDC,osaka,Falcon-1024,new,1000,101925,155719,1.52
+USDC,osaka,Falcon-1024,new,100,101925,156763,1.53
+USDC,osaka,Falcon-1024,new,10,101925,167200,1.63
+USDC,osaka,Falcon-1024,recurring,never,84842,138520,1.62
+USDC,osaka,Falcon-1024,recurring,100,84842,139679,1.63
+USDC,amsterdam,ECDSA,new,never,280065,281180,1.0
+USDC,amsterdam,ECDSA,new,1000,280065,281182,1.0
+USDC,amsterdam,ECDSA,new,100,280065,281200,1.0
+USDC,amsterdam,ECDSA,new,10,280065,281380,1.0
+USDC,amsterdam,ECDSA,recurring,never,182162,183277,1.0
+USDC,amsterdam,ECDSA,recurring,100,182162,183297,1.0
+USDC,amsterdam,Falcon-512,new,never,280065,308086,1.1
+USDC,amsterdam,Falcon-512,new,1000,280065,308334,1.1
+USDC,amsterdam,Falcon-512,new,100,280065,310567,1.1
+USDC,amsterdam,Falcon-512,new,10,280065,332889,1.18
+USDC,amsterdam,Falcon-512,recurring,never,182162,210183,1.15
+USDC,amsterdam,Falcon-512,recurring,100,182162,212663,1.16
+USDC,amsterdam,LMS W4 h20,new,never,280065,318635,1.13
+USDC,amsterdam,LMS W4 h20,new,1000,280065,318678,1.13
+USDC,amsterdam,LMS W4 h20,new,100,280065,319065,1.13
+USDC,amsterdam,LMS W4 h20,new,10,280065,322928,1.15
+USDC,amsterdam,LMS W4 h20,recurring,never,182162,220732,1.2
+USDC,amsterdam,LMS W4 h20,recurring,100,182162,221161,1.21
+USDC,amsterdam,ML-DSA-44,new,never,280065,322090,1.15
+USDC,amsterdam,ML-DSA-44,new,1000,280065,326125,1.16
+USDC,amsterdam,ML-DSA-44,new,100,280065,362435,1.29
+USDC,amsterdam,ML-DSA-44,new,10,280065,725534,2.58
+USDC,amsterdam,ML-DSA-44,recurring,never,182162,224187,1.22
+USDC,amsterdam,ML-DSA-44,recurring,100,182162,264531,1.44
+USDC,amsterdam,ML-DSA-65,new,never,280065,332195,1.18
+USDC,amsterdam,ML-DSA-65,new,1000,280065,339498,1.21
+USDC,amsterdam,ML-DSA-65,new,100,280065,405222,1.44
+USDC,amsterdam,ML-DSA-65,new,10,280065,1062461,3.78
+USDC,amsterdam,ML-DSA-65,recurring,never,182162,234292,1.28
+USDC,amsterdam,ML-DSA-65,recurring,100,182162,307318,1.68
+USDC,amsterdam,Falcon-1024,new,never,280065,334108,1.19
+USDC,amsterdam,Falcon-1024,new,1000,280065,334574,1.19
+USDC,amsterdam,Falcon-1024,new,100,280065,338769,1.2
+USDC,amsterdam,Falcon-1024,new,10,280065,380721,1.35
+USDC,amsterdam,Falcon-1024,recurring,never,182162,236204,1.29
+USDC,amsterdam,Falcon-1024,recurring,100,182162,240866,1.31
+WETH,osaka,ECDSA,new,never,91221,92015,1.0
+WETH,osaka,ECDSA,new,1000,91221,92016,1.0
+WETH,osaka,ECDSA,new,100,91221,92031,1.0
+WETH,osaka,ECDSA,new,10,91221,92182,1.0
+WETH,osaka,ECDSA,recurring,never,74137,74932,1.0
+WETH,osaka,ECDSA,recurring,100,74137,74949,1.0
+WETH,osaka,Falcon-512,new,never,91221,118877,1.29
+WETH,osaka,Falcon-512,new,1000,91221,118939,1.29
+WETH,osaka,Falcon-512,new,100,91221,119502,1.3
+WETH,osaka,Falcon-512,new,10,91221,125125,1.36
+WETH,osaka,Falcon-512,recurring,never,74137,101794,1.36
+WETH,osaka,Falcon-512,recurring,100,74137,102419,1.37
+WETH,osaka,LMS W4 h20,new,never,91221,122250,1.33
+WETH,osaka,LMS W4 h20,new,1000,91221,122283,1.33
+WETH,osaka,LMS W4 h20,new,100,91221,122582,1.33
+WETH,osaka,LMS W4 h20,new,10,91221,125578,1.36
+WETH,osaka,LMS W4 h20,recurring,never,74137,105167,1.4
+WETH,osaka,LMS W4 h20,recurring,100,74137,105500,1.41
+WETH,osaka,ML-DSA-44,new,never,91221,132877,1.44
+WETH,osaka,ML-DSA-44,new,1000,91221,133474,1.45
+WETH,osaka,ML-DSA-44,new,100,91221,138843,1.51
+WETH,osaka,ML-DSA-44,new,10,91221,192531,2.09
+WETH,osaka,ML-DSA-44,recurring,never,74137,115795,1.55
+WETH,osaka,ML-DSA-44,recurring,100,74137,121760,1.62
+WETH,osaka,ML-DSA-65,new,never,91221,142942,1.55
+WETH,osaka,ML-DSA-65,new,1000,91221,144020,1.57
+WETH,osaka,ML-DSA-65,new,100,91221,153725,1.67
+WETH,osaka,ML-DSA-65,new,10,91221,250774,2.72
+WETH,osaka,ML-DSA-65,recurring,never,74137,125859,1.68
+WETH,osaka,ML-DSA-65,recurring,100,74137,136642,1.82
+WETH,osaka,Falcon-1024,new,never,91221,144898,1.57
+WETH,osaka,Falcon-1024,new,1000,91221,145014,1.58
+WETH,osaka,Falcon-1024,new,100,91221,146058,1.59
+WETH,osaka,Falcon-1024,new,10,91221,156495,1.7
+WETH,osaka,Falcon-1024,recurring,never,74137,127816,1.71
+WETH,osaka,Falcon-1024,recurring,100,74137,128975,1.72
+WETH,amsterdam,ECDSA,new,never,268961,270075,1.0
+WETH,amsterdam,ECDSA,new,1000,268961,270077,1.0
+WETH,amsterdam,ECDSA,new,100,268961,270095,1.0
+WETH,amsterdam,ECDSA,new,10,268961,270275,1.0
+WETH,amsterdam,ECDSA,recurring,never,171057,172173,1.0
+WETH,amsterdam,ECDSA,recurring,100,171057,172193,1.0
+WETH,amsterdam,Falcon-512,new,never,268961,296981,1.1
+WETH,amsterdam,Falcon-512,new,1000,268961,297229,1.1
+WETH,amsterdam,Falcon-512,new,100,268961,299462,1.11
+WETH,amsterdam,Falcon-512,new,10,268961,321784,1.19
+WETH,amsterdam,Falcon-512,recurring,never,171057,199079,1.16
+WETH,amsterdam,Falcon-512,recurring,100,171057,201559,1.17
+WETH,amsterdam,LMS W4 h20,new,never,268961,307530,1.14
+WETH,amsterdam,LMS W4 h20,new,1000,268961,307573,1.14
+WETH,amsterdam,LMS W4 h20,new,100,268961,307960,1.14
+WETH,amsterdam,LMS W4 h20,new,10,268961,311823,1.15
+WETH,amsterdam,LMS W4 h20,recurring,never,171057,209628,1.22
+WETH,amsterdam,LMS W4 h20,recurring,100,171057,210057,1.22
+WETH,amsterdam,ML-DSA-44,new,never,268961,310985,1.15
+WETH,amsterdam,ML-DSA-44,new,1000,268961,315020,1.17
+WETH,amsterdam,ML-DSA-44,new,100,268961,351330,1.3
+WETH,amsterdam,ML-DSA-44,new,10,268961,714429,2.64
+WETH,amsterdam,ML-DSA-44,recurring,never,171057,213083,1.24
+WETH,amsterdam,ML-DSA-44,recurring,100,171057,253427,1.47
+WETH,amsterdam,ML-DSA-65,new,never,268961,321090,1.19
+WETH,amsterdam,ML-DSA-65,new,1000,268961,328393,1.22
+WETH,amsterdam,ML-DSA-65,new,100,268961,394117,1.46
+WETH,amsterdam,ML-DSA-65,new,10,268961,1051356,3.89
+WETH,amsterdam,ML-DSA-65,recurring,never,171057,223188,1.3
+WETH,amsterdam,ML-DSA-65,recurring,100,171057,296214,1.72
+WETH,amsterdam,Falcon-1024,new,never,268961,323003,1.2
+WETH,amsterdam,Falcon-1024,new,1000,268961,323469,1.2
+WETH,amsterdam,Falcon-1024,new,100,268961,327664,1.21
+WETH,amsterdam,Falcon-1024,new,10,268961,369616,1.37
+WETH,amsterdam,Falcon-1024,recurring,never,171057,225100,1.31
+WETH,amsterdam,Falcon-1024,recurring,100,171057,229762,1.33

@@ -1,0 +1,4 @@
+bridge,first_block,last_block,committee_updates,updates_with_new_key,new_keys,members_now,median_days_between,delivery_transactions,messages,messages_per_delivery_mean,messages_per_delivery_max
+Axelar,24059493,26680293,366,365,15448,32,1.0,70519,81953,1.16,40
+Injective,24059493,26680293,145,23,24,43,0.64,2617,2617,1.0,1
+Wormhole,24059493,26680293,4,4,15,19,57.15,120545,122456,1.02,10

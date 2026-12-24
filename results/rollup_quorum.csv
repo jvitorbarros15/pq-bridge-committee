@@ -1,0 +1,8 @@
+scheme,signatures,calldata_bytes,gas_local,gas_base_estimate,error,altered_signature
+ECDSA,21,1572,203385,206166,,execution reverted 0x5cd5d233
+Falcon-512,21,22564,7072265,7129561,,execution reverted 0x5cd5d233
+LMS W4 h20,21,59588,7915852,7979843,,execution reverted 0x5cd5d233
+ML-DSA-44,21,51044,10660854,10746631,,execution reverted 0x5cd5d233
+ML-DSA-65,21,69700,13240210,13346458,,execution reverted 0x5cd5d233
+Falcon-1024,21,44068,13793074,13903710,,execution reverted 0x5cd5d233
+ML-DSA-87,21,97380,18538294,,execution reverted 0x5cd5d233,execution reverted 0x5cd5d233

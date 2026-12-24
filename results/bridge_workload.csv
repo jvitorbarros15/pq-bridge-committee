@@ -1,0 +1,73 @@
+bridge,mode,rules,scheme,quorums,updates,new_keys,total_billion_gas,key_share,times_falcon512
+Axelar,observed,osaka,Falcon-512,70519,366,15448,506.26,0.008,1.0
+Axelar,observed,osaka,LMS W4 h20,70519,366,15448,563.29,0.0,1.11
+Axelar,observed,osaka,ML-DSA-44,70519,366,15448,826.68,0.085,1.63
+Axelar,observed,osaka,ML-DSA-65,70519,366,15448,1069.36,0.122,2.11
+Axelar,observed,osaka,Falcon-1024,70519,366,15448,981.95,0.008,1.94
+Axelar,observed,osaka,"ML-DSA-65, keys sent",70519,366,15448,1996.24,0.0,3.94
+Axelar,observed,amsterdam,Falcon-512,70519,366,15448,536.45,0.052,1.0
+Axelar,observed,amsterdam,LMS W4 h20,70519,366,15448,700.32,0.0,1.31
+Axelar,observed,amsterdam,ML-DSA-44,70519,366,15448,1271.84,0.4,2.37
+Axelar,observed,amsterdam,ML-DSA-65,70519,366,15448,1870.66,0.494,3.49
+Axelar,observed,amsterdam,Falcon-1024,70519,366,15448,1033.15,0.05,1.93
+Axelar,observed,amsterdam,"ML-DSA-65, keys sent",70519,366,15448,3946.89,0.0,7.36
+Axelar,batched,osaka,Falcon-512,473,366,15448,10.33,0.411,1.0
+Axelar,batched,osaka,LMS W4 h20,473,366,15448,6.88,0.0,0.67
+Axelar,batched,osaka,ML-DSA-44,473,366,15448,79.69,0.886,7.71
+Axelar,batched,osaka,ML-DSA-65,473,366,15448,141.9,0.918,13.74
+Axelar,batched,osaka,Falcon-1024,473,366,15448,19.4,0.395,1.88
+Axelar,batched,osaka,"ML-DSA-65, keys sent",473,366,15448,24.1,0.0,2.33
+Axelar,batched,amsterdam,Falcon-512,473,366,15448,33.99,0.815,1.0
+Axelar,batched,amsterdam,LMS W4 h20,473,366,15448,8.69,0.0,0.26
+Axelar,batched,amsterdam,ML-DSA-44,473,366,15448,518.26,0.982,15.25
+Axelar,batched,amsterdam,ML-DSA-65,473,366,15448,935.88,0.987,27.54
+Axelar,batched,amsterdam,Falcon-1024,473,366,15448,64.07,0.814,1.89
+Axelar,batched,amsterdam,"ML-DSA-65, keys sent",473,366,15448,47.46,0.0,1.4
+Injective,observed,osaka,Falcon-512,2617,145,24,19.62,0.0,1.0
+Injective,observed,osaka,LMS W4 h20,2617,145,24,22.02,0.0,1.12
+Injective,observed,osaka,ML-DSA-44,2617,145,24,29.61,0.004,1.51
+Injective,observed,osaka,ML-DSA-65,2617,145,24,36.96,0.005,1.88
+Injective,observed,osaka,Falcon-1024,2617,145,24,38.05,0.0,1.94
+Injective,observed,osaka,"ML-DSA-65, keys sent",2617,145,24,77.95,0.0,3.97
+Injective,observed,amsterdam,Falcon-512,2617,145,24,19.96,0.002,1.0
+Injective,observed,amsterdam,LMS W4 h20,2617,145,24,27.43,0.0,1.37
+Injective,observed,amsterdam,ML-DSA-44,2617,145,24,30.6,0.026,1.53
+Injective,observed,amsterdam,ML-DSA-65,2617,145,24,38.6,0.037,1.93
+Injective,observed,amsterdam,Falcon-1024,2617,145,24,38.41,0.002,1.92
+Injective,observed,amsterdam,"ML-DSA-65, keys sent",2617,145,24,154.06,0.0,7.72
+Injective,batched,osaka,Falcon-512,364,145,24,3.67,0.002,1.0
+Injective,batched,osaka,LMS W4 h20,364,145,24,4.13,0.0,1.13
+Injective,batched,osaka,ML-DSA-44,364,145,24,5.58,0.02,1.52
+Injective,batched,osaka,ML-DSA-65,364,145,24,7.13,0.028,1.94
+Injective,batched,osaka,Falcon-1024,364,145,24,7.09,0.002,1.93
+Injective,batched,osaka,"ML-DSA-65, keys sent",364,145,24,14.52,0.0,3.96
+Injective,batched,amsterdam,Falcon-512,364,145,24,3.8,0.011,1.0
+Injective,batched,amsterdam,LMS W4 h20,364,145,24,5.19,0.0,1.36
+Injective,batched,amsterdam,ML-DSA-44,364,145,24,6.36,0.124,1.67
+Injective,batched,amsterdam,ML-DSA-65,364,145,24,8.53,0.168,2.24
+Injective,batched,amsterdam,Falcon-1024,364,145,24,7.24,0.011,1.9
+Injective,batched,amsterdam,"ML-DSA-65, keys sent",364,145,24,28.64,0.0,7.53
+Wormhole,observed,osaka,Falcon-512,120545,4,15,853.5,0.0,1.0
+Wormhole,observed,osaka,LMS W4 h20,120545,4,15,957.59,0.0,1.12
+Wormhole,observed,osaka,ML-DSA-44,120545,4,15,1285.64,0.0,1.51
+Wormhole,observed,osaka,ML-DSA-65,120545,4,15,1596.28,0.0,1.87
+Wormhole,observed,osaka,Falcon-1024,120545,4,15,1656.55,0.0,1.94
+Wormhole,observed,osaka,"ML-DSA-65, keys sent",120545,4,15,3394.05,0.0,3.98
+Wormhole,observed,amsterdam,Falcon-512,120545,4,15,864.78,0.0,1.0
+Wormhole,observed,amsterdam,LMS W4 h20,120545,4,15,1190.3,0.0,1.38
+Wormhole,observed,amsterdam,ML-DSA-44,120545,4,15,1297.41,0.0,1.5
+Wormhole,observed,amsterdam,ML-DSA-65,120545,4,15,1609.67,0.001,1.86
+Wormhole,observed,amsterdam,Falcon-1024,120545,4,15,1667.84,0.0,1.93
+Wormhole,observed,amsterdam,"ML-DSA-65, keys sent",120545,4,15,6710.92,0.0,7.76
+Wormhole,batched,osaka,Falcon-512,479,4,15,3.43,0.001,1.0
+Wormhole,batched,osaka,LMS W4 h20,479,4,15,3.84,0.0,1.12
+Wormhole,batched,osaka,ML-DSA-44,479,4,15,5.22,0.013,1.52
+Wormhole,batched,osaka,ML-DSA-65,479,4,15,6.53,0.019,1.91
+Wormhole,batched,osaka,Falcon-1024,479,4,15,6.65,0.001,1.94
+Wormhole,batched,osaka,"ML-DSA-65, keys sent",479,4,15,13.6,0.0,3.97
+Wormhole,batched,amsterdam,Falcon-512,479,4,15,3.49,0.008,1.0
+Wormhole,batched,amsterdam,LMS W4 h20,479,4,15,4.77,0.0,1.37
+Wormhole,batched,amsterdam,ML-DSA-44,479,4,15,5.69,0.087,1.63
+Wormhole,batched,amsterdam,ML-DSA-65,479,4,15,7.35,0.122,2.1
+Wormhole,batched,amsterdam,Falcon-1024,479,4,15,6.74,0.008,1.93
+Wormhole,batched,amsterdam,"ML-DSA-65, keys sent",479,4,15,26.9,0.0,7.7
