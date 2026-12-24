@@ -43,6 +43,12 @@ def main():
                     ok, gas, _ = c.send(gate, data, 60_000_000)
                     limits.append({"rules": rules, "signatures_per_family": k, "gas_limit": 60_000_000, "accepted": ok, "gas_used": gas})
                     c.rpc("evm_revert", snap)
+                # the same 31 + 31 signatures are valid: each half fits alone, and the gate then counts the root
+                snap = c.rpc("evm_snapshot")
+                parts = [c.send(b, bsel["submit(bytes32,bytes,bytes)"] + abi(root, *half(sg)), 60_000_000) for b, sg in ((fb, sf), (lb, sl))]
+                ok = all(p[0] for p in parts) and c.call(gate, gsel["accepted(bytes32)"] + root)[-1] == 1
+                limits.append({"rules": rules, "signatures_per_family": "31, halves in two transactions", "gas_limit": 60_000_000, "accepted": ok, "gas_used": sum(p[1] for p in parts)})
+                c.rpc("evm_revert", snap)
                 c.must(gate, quorum)
                 for n, x in enumerate(msgs):
                     gas, _ = c.must(gate, execute(root, x, proof(levels, n)))

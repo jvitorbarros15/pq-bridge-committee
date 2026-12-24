@@ -108,6 +108,7 @@ def main():
             finally:
                 c.proc.kill()
     write("lms_stall.csv", rows)
+    write("lms_stall_checks.csv", [{"check": k, "passed": v} for k, v in checks.items()])
     for r in rows:
         print(r)
     print(json.dumps(checks, indent=1))

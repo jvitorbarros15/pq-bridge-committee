@@ -1,0 +1,21 @@
+check,passed
+osaka: without an attack the gate accepts,True
+osaka: corrupt member: the pending quorum reverts with LeafReused,True
+osaka: corrupt member: neither half is recorded,True
+osaka: corrupt member: a quorum sent to the LMS bridge alone reverts too,True
+osaka: corrupt member: 21 others are accepted,True
+osaka: broken LMS: the pending quorum reverts with LeafReused,True
+osaka: broken LMS: the 20 members left are too few,True
+osaka: broken LMS: a root forged in the hash-based half is not accepted by the gate,True
+osaka: broken LMS: the honest members get through with fresh leaves if the attacker stops,True
+osaka: broken LMS: spending the fresh leaves too stalls the gate again,True
+amsterdam: without an attack the gate accepts,True
+amsterdam: corrupt member: the pending quorum reverts with LeafReused,True
+amsterdam: corrupt member: neither half is recorded,True
+amsterdam: corrupt member: a quorum sent to the LMS bridge alone reverts too,True
+amsterdam: corrupt member: 21 others are accepted,True
+amsterdam: broken LMS: the pending quorum reverts with LeafReused,True
+amsterdam: broken LMS: the 20 members left are too few,True
+amsterdam: broken LMS: a root forged in the hash-based half is not accepted by the gate,True
+amsterdam: broken LMS: the honest members get through with fresh leaves if the attacker stops,True
+amsterdam: broken LMS: spending the fresh leaves too stalls the gate again,True

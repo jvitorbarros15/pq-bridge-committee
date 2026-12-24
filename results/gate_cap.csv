@@ -1,5 +1,7 @@
 rules,signatures_per_family,gas_limit,accepted,gas_used
 osaka,21,60000000,True,14974898
 osaka,31,60000000,True,22064035
+osaka,"31, halves in two transactions",60000000,True,22041870
 amsterdam,21,60000000,True,17005658
 amsterdam,31,60000000,False,16699935
+amsterdam,"31, halves in two transactions",60000000,True,24950830
