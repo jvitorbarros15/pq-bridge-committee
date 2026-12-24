@@ -74,6 +74,8 @@ def main():
                 checks[f"{rules}: corrupt member: the pending quorum reverts with LeafReused"] = c.reverts(gate, pending, err("LeafReused()"))
                 ok, wasted, _ = c.send(gate, pending)
                 checks[f"{rules}: corrupt member: neither half is recorded"] = not ok and not accepted(fb, ROOT) and not accepted(lb, ROOT)
+                alone = bsel["submit(bytes32,bytes,bytes)"] + abi(ROOT, *half(first, ls(first, ROOT, 0)))
+                checks[f"{rules}: corrupt member: a quorum sent to the LMS bridge alone reverts too"] = c.reverts(lb, alone, err("LeafReused()"))
                 rest = range(1, T + 1)
                 ok, again, _ = c.send(gate, both(rest, ls(rest, ROOT, 0)))
                 checks[f"{rules}: corrupt member: 21 others are accepted"] = ok and accepted(gate, ROOT)

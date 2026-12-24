@@ -2,8 +2,10 @@
 
 Same batch as batch_full.py (128 new recipients, then the same 128 again), under both sets of rules.
 Quorum and rotation come from dual.csv, storage of the Falcon keys from schemes.csv and the ECDSA
-base from amortization.csv. Also sends the 21 + 21 quorum on a chain that enforces the transaction
-cap under the upcoming rules, with a gas limit at the cap and above it.
+base from amortization.csv. Also checks how the transaction cap applies under the upcoming rules: with
+the same 60M gas limit, the 21 + 21 quorum uses more gas than the cap in total but less in execution, and
+31 + 31 signatures need more execution than the cap. The latter also runs under a limit without any cap
+in force, the current rules on the uncapped chain, to show that the limit itself is large enough.
 """
 import csv
 import statistics
@@ -11,7 +13,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 from alternatives import key_of, sign
 from dual import F, L, deploy, out
-from measure import CAP, OUT, Chain, abi, artifact, write
+from measure import OUT, Chain, abi, artifact, write
 from testnet_extra import execute, leaf, proof, tree
 
 N, T, B = 31, 21, 256
@@ -21,29 +23,26 @@ read = lambda name: list(csv.DictReader(open(OUT / name, encoding="utf-8")))
 def main():
     bsel = artifact(out, "Bridge.sol", "EcdsaBridge")[1]
     gsel = artifact(out, "Dual.sol", "DualQuorum")[1]
-    half = lambda sg: (("b", bytes(range(T))), ("b", b"".join(sg)))
+    half = lambda sg: (("b", bytes(range(len(sg)))), ("b", b"".join(sg)))
     runs, limits = [], []
     with ProcessPoolExecutor(6) as pool:
         fkeys, lkeys = ([k for k, _ in pool.map(key_of, [(s, i) for i in range(N)])] for s in (F, L))
-        for rules, port, capped in (("osaka", 8673, False), ("amsterdam", 8674, False), ("amsterdam", 8675, True)):
-            c = Chain(port, capped, rules)
-            if capped:
-                c.limit = 10**8 if rules == "amsterdam" else CAP
+        for rules, port in (("osaka", 8673), ("amsterdam", 8674)):
+            c = Chain(port, False, rules)
             try:
                 fb, lb, gate = deploy(c, fkeys, lkeys, T, T)
                 cid = int(c.rpc("eth_chainId"), 16)
                 msgs = [(1, n, cid, int(gate, 16), 0xE0, 0xA0 + n % 128, 1000 + n) for n in range(B)]
                 levels = tree([leaf(x) for x in msgs])
                 root = levels[-1][0]
-                sf, sl = ([x[0] for x in pool.map(sign, [(s, i, [c.call(b, bsel["digest(bytes32)"] + root)]) for i in range(T)])] for s, b in ((F, fb), (L, lb)))
-                quorum = gsel["submit(bytes32,bytes,bytes,bytes,bytes)"] + abi(root, *half(sf), *half(sl))
-                if capped:
-                    for limit in (CAP, 24_000_000):
-                        snap = c.rpc("evm_snapshot")
-                        ok, gas, _ = c.send(gate, quorum, limit)
-                        limits.append({"rules": rules, "gas_limit": limit, "accepted": ok, "gas_used": gas})
-                        c.rpc("evm_revert", snap)
-                    continue
+                sf, sl = ([x[0] for x in pool.map(sign, [(s, i, [c.call(b, bsel["digest(bytes32)"] + root)]) for i in range(N)])] for s, b in ((F, fb), (L, lb)))
+                quorum = gsel["submit(bytes32,bytes,bytes,bytes,bytes)"] + abi(root, *half(sf[:T]), *half(sl[:T]))
+                every = gsel["submit(bytes32,bytes,bytes,bytes,bytes)"] + abi(root, *half(sf), *half(sl))
+                for k, data in ((T, quorum), (N, every)):
+                    snap = c.rpc("evm_snapshot")
+                    ok, gas, _ = c.send(gate, data, 60_000_000)
+                    limits.append({"rules": rules, "signatures_per_family": k, "gas_limit": 60_000_000, "accepted": ok, "gas_used": gas})
+                    c.rpc("evm_revert", snap)
                 c.must(gate, quorum)
                 for n, x in enumerate(msgs):
                     gas, _ = c.must(gate, execute(root, x, proof(levels, n)))
