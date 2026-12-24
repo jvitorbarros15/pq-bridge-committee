@@ -1,0 +1,5 @@
+rules,attacker,leaves_spent,attack_gas,reverted_submission_gas,accepted_later_gas,gas_without_attack
+osaka,corrupt member,1,416423,8387441,14984299,14967763
+osaka,broken LMS,11,4133956,8387441,14894432,14967763
+amsterdam,corrupt member,1,586463,8383841,17015059,16998523
+amsterdam,broken LMS,11,5184196,8383841,16044992,16998523

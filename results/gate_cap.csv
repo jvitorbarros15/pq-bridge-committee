@@ -1,0 +1,3 @@
+rules,gas_limit,accepted,gas_used
+amsterdam,16777216,False,16544468
+amsterdam,24000000,True,17005658

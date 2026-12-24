@@ -1,0 +1,37 @@
+rules,recipient,executed,scheme,largest,majority
+osaka,new,256,Falcon-512,0,0
+osaka,new,256,LMS W4 h20,0,0
+osaka,new,256,ML-DSA-44,7,4
+osaka,new,256,ML-DSA-65,13,8
+osaka,new,256,Falcon-1024,1,0
+osaka,new,256,Falcon-512 and LMS,1,0
+osaka,recurring,256,Falcon-512,1,0
+osaka,recurring,256,LMS W4 h20,0,0
+osaka,recurring,256,ML-DSA-44,9,5
+osaka,recurring,256,ML-DSA-65,17,9
+osaka,recurring,256,Falcon-1024,1,1
+osaka,recurring,256,Falcon-512 and LMS,1,0
+osaka,new,64,Falcon-512,2,1
+osaka,new,64,LMS W4 h20,1,0
+osaka,new,64,ML-DSA-44,14,9
+osaka,new,64,ML-DSA-65,20,15
+osaka,new,64,Falcon-1024,2,1
+osaka,new,64,Falcon-512 and LMS,1,1
+amsterdam,new,256,Falcon-512,0,0
+amsterdam,new,256,LMS W4 h20,0,0
+amsterdam,new,256,ML-DSA-44,16,13
+amsterdam,new,256,ML-DSA-65,29,24
+amsterdam,new,256,Falcon-1024,1,1
+amsterdam,new,256,Falcon-512 and LMS,1,0
+amsterdam,recurring,256,Falcon-512,1,1
+amsterdam,recurring,256,LMS W4 h20,0,0
+amsterdam,recurring,256,ML-DSA-44,26,20
+amsterdam,recurring,256,ML-DSA-65,48,35
+amsterdam,recurring,256,Falcon-1024,3,2
+amsterdam,recurring,256,Falcon-512 and LMS,1,1
+amsterdam,new,64,Falcon-512,3,2
+amsterdam,new,64,LMS W4 h20,0,0
+amsterdam,new,64,ML-DSA-44,64,38
+amsterdam,new,64,ML-DSA-65,117,63
+amsterdam,new,64,Falcon-1024,7,4
+amsterdam,new,64,Falcon-512 and LMS,4,2
