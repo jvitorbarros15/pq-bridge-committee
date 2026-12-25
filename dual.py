@@ -34,7 +34,7 @@ def falcon_listed(c, keys):
     return [(keccak(k), c.must(None, code_contract(k))[1]) for k in keys]
 
 
-def deploy(c, fkeys, lkeys, tf, tl):
+def deploy(c, fkeys, lkeys, tf, tl, lms_bridge=("StrictLms.sol", "StrictLmsBridge")):
     helper = bytes.fromhex((TOOLS / "src/falcon8/test/f1600_zknox.hex").read_text().strip().replace("0x", ""))
     _, h = c.must(None, b"\x61" + len(helper).to_bytes(2, "big") + bytes.fromhex("80600a5f395ff3") + helper)
     _, v = c.must(None, artifact(TOOLS / "src/falcon8/out", FALCON[F][1] + ".sol", FALCON[F][1])[0] + abi(h))
@@ -42,7 +42,7 @@ def deploy(c, fkeys, lkeys, tf, tl):
     # the bridges name the gate and the gate names the bridges, so the gate's address is computed first
     gate = created(SENDER, int(c.rpc("eth_getTransactionCount", SENDER, "latest"), 16) + 2)
     _, fb = c.must(None, artifact(out, "GatedFalcon.sol", "GatedFalconBridge")[0] + abi(gate, tf, ("b", falcon_committee(listed)), v, 2 * FALCON[F][0]))
-    _, lb = c.must(None, artifact(out, "GatedLms.sol", "GatedLmsBridge")[0] + abi(gate, tl, ("b", bytes_array(lkeys)), LMS_SIG))
+    _, lb = c.must(None, artifact(out, *lms_bridge)[0] + abi(gate, tl, ("b", bytes_array(lkeys)), LMS_SIG))
     _, made = c.must(None, artifact(out, "Dual.sol", "DualQuorum")[0] + abi(fb, lb))
     assert made.lower() == gate
     return fb, lb, made
@@ -67,14 +67,12 @@ def rotation(c, pool, fb, lb, gate, fkeys, lkeys, checks, rules):
     sl2 = list(pool.map(sign, [(L, i, [ml, c.call(lb, bsel["digest(bytes32)"] + lown)]) for i in range(21)]))
     sl = [x[0] for x in sl2]
     inner = c.rpc("evm_snapshot")
-    c.must(lb, submit + abi(lown, *half([x[1] for x in sl2])))
+    checks[f"rotation ({rules}): the hash-based bridge takes no quorum from outside the gate"] = c.reverts(lb, submit + abi(lown, *half([x[1] for x in sl2])), err("NotApproved()"))
     checks[f"rotation ({rules}): a hash-based quorum alone cannot rotate its bridge"] = c.reverts(lb, bsel["rotate(bytes,uint256)"] + abi(("b", lc), 21), err("NotApproved()"))
     checks[f"rotation ({rules}): nobody but the gate calls rotateByGate on the hash-based bridge"] = c.reverts(lb, bsel["rotateByGate(bytes,uint256)"] + abi(("b", lc), 21), err("NotApproved()"))
     c.rpc("evm_revert", inner)
-    inner = c.rpc("evm_snapshot")
-    c.must(lb, submit + abi(d, *half(sl)))
-    checks[f"rotation ({rules}): the hash-based half of the gate's rotation root is not enough"] = c.reverts(gate, gsel["rotate(bytes,uint256,bytes,uint256)"] + tail, err("NotApproved()"))
-    c.rpc("evm_revert", inner)
+    early = gsel["submit(bytes32,bytes,bytes,bytes,bytes)"] + abi(d, ("b", b""), ("b", b""), *half(sl))
+    checks[f"rotation ({rules}): the hash-based half is refused before the lattice half"] = c.reverts(gate, early, err("BelowThreshold()"))
     c.must(fb, submit + abi(own, *half([x[1] for x in sf])))
     checks[f"rotation ({rules}): a lattice quorum alone cannot rotate its bridge"] = c.reverts(fb, bsel["rotate(bytes,uint256)"] + abi(("b", fc), 21), err("NotApproved()"))
     checks[f"rotation ({rules}): nobody but the gate calls rotateByGate"] = c.reverts(fb, bsel["rotateByGate(bytes,uint256)"] + abi(("b", fc), 21), err("NotApproved()"))
@@ -119,7 +117,7 @@ def main():
                 half = lambda ids, sg: (("b", bytes(ids)), ("b", b"".join(sg)))
                 both = gsel["submit(bytes32,bytes,bytes,bytes,bytes)"] + abi(ROOT, *half(range(tf), sf), *half(range(tl), sl))
                 one_f = bsel["submit(bytes32,bytes,bytes)"] + abi(ROOT, *half(range(tf), sf))
-                one_l = bsel["submit(bytes32,bytes,bytes)"] + abi(ROOT, *half(range(tl), sl))
+                one_l = gsel["submit(bytes32,bytes,bytes,bytes,bytes)"] + abi(ROOT, ("b", b""), ("b", b""), *half(range(tl), sl))
                 short = gsel["submit(bytes32,bytes,bytes,bytes,bytes)"] + abi(ROOT, *half(range(tf), sf), *half(range(tl - 1), sl[:-1]))
                 row = {"design": name, "members": nf + nl if name == "split" else nf, "falcon_signatures": tf, "lms_signatures": tl}
                 for r, ch in chains.items():
@@ -133,7 +131,7 @@ def main():
                         snap = ch.rpc("evm_snapshot")
                         g1, _ = ch.must(fb, one_f)
                         checks[f"{name} ({r}): not accepted with the lattice half only"] = ch.call(gate, gsel["accepted(bytes32)"] + ROOT)[-1] == 0
-                        g2, _ = ch.must(lb, one_l)
+                        g2, _ = ch.must(gate, one_l)
                         checks[f"{name} ({r}): accepted once both halves are in"] = ch.call(gate, gsel["accepted(bytes32)"] + ROOT)[-1] == 1
                         row[f"two_tx_{r}"] = f"{g1}+{g2}"
                         ch.rpc("evm_revert", snap)
@@ -157,7 +155,7 @@ def main():
                     snap = ch.rpc("evm_snapshot")
                     ch.must(fb, bsel["submit(bytes32,bytes,bytes)"] + abi(er, *half(range(tf), esf)))
                     checks[f"{name} ({r}): a root of the lattice half alone executes nothing"] = ch.reverts(gate, run, err("BadProof()"))
-                    ch.must(lb, bsel["submit(bytes32,bytes,bytes)"] + abi(er, *half(range(tl), esl)))
+                    ch.must(gate, gsel["submit(bytes32,bytes,bytes,bytes,bytes)"] + abi(er, ("b", b""), ("b", b""), *half(range(tl), esl)))
                     checks[f"{name} ({r}): a half bridge refuses a message addressed to the gate"] = ch.reverts(fb, run, err("WrongDestination()"))
                     ok, gas, _ = ch.send(gate, run)
                     checks[f"{name} ({r}): the gate executes a message of a root both quorums accepted"] = ok

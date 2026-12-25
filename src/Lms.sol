@@ -29,7 +29,7 @@ contract LmsBridge is BridgeBase {
         }
     }
 
-    function _check(bytes32 m, bytes calldata who, bytes calldata sigs) internal override returns (uint256 seen) {
+    function _check(bytes32 m, bytes calldata who, bytes calldata sigs) internal virtual override returns (uint256 seen) {
         uint256 size = sigSize;
         if (sigs.length != who.length * size) revert BadLength();
         bytes memory message = abi.encodePacked(m);

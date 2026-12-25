@@ -1,3 +1,3 @@
 design,members,falcon_signatures,lms_signatures,one_tx_osaka,two_tx_osaka,one_tx_capped,one_tx_amsterdam,two_tx_amsterdam,execute_osaka,execute_amsterdam,after_copied_half_osaka,after_copied_half_amsterdam,rotation_lattice_half_osaka,rotation_hash_half_osaka,rotation_install_osaka,quorum_after_rotation_osaka,rotation_lattice_half_amsterdam,rotation_hash_half_amsterdam,rotation_install_amsterdam,quorum_after_rotation_amsterdam
-hybrid,31,21,21,15112306,7122297+7982124,15112306,17143066,7215617+9912564,82359,253199,8311948,10243288,7073730,8077220,975768,15069776,7167050,10008560,1828608,17100536
-split,42,11,11,7901470,3689962+4214856,7901470,9047030,3778282+5265096,82359,253199,4391382,5442522,,,,,,,,
+hybrid,31,21,21,15112351,7122297+8011289,15112351,17143111,7215617+9942629,82359,253199,8311993,10243333,7073730,8077265,975768,15069821,7167050,10008605,1828608,17100581
+split,42,11,11,7901515,3689962+4233799,7901515,9047075,3778282+5284939,82359,253199,4391427,5442567,,,,,,,,

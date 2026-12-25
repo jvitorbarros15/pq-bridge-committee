@@ -1,0 +1,3 @@
+rules,leaves_spent,attack_gas,root_accepted_by_attack,reverted_submission_gas,accepted_later_gas,gas_without_attack
+osaka,21,14955435,True,8385597,14999687,15010259
+amsterdam,21,16986195,True,8381997,17030447,17041019

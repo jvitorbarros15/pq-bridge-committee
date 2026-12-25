@@ -1,4 +1,5 @@
-"""Stalling the hash-based half of the hybrid gate by using up LMS leaves (src/Dual.sol, src/Lms.sol).
+"""Stalling the first version of the hybrid gate by using up LMS leaves (src/Dual.sol, src/GatedLms.sol).
+lms_strict.py repeats the attack on the version that replaced it.
 
 The bridge records the digest accepted at each leaf and refuses a second digest there. contribute()
 records a leaf from a single signature, so whoever can sign for a member can spend a leaf that a
@@ -53,7 +54,7 @@ def main():
         for rules, port in (("osaka", 8671), ("amsterdam", 8672)):
             c = Chain(port, False, rules)
             try:
-                fb, lb, gate = deploy(c, fkeys, [m.key for m in members], T, T)
+                fb, lb, gate = deploy(c, fkeys, [m.key for m in members], T, T, ("GatedLms.sol", "GatedLmsBridge"))
                 digest = lambda b, r: c.call(b, bsel["digest(bytes32)"] + r)
                 accepted = lambda b, r: c.call(b, gsel["accepted(bytes32)"] + r)[-1] == 1
                 half = lambda ids, sg: (("b", bytes(ids)), ("b", b"".join(sg)))

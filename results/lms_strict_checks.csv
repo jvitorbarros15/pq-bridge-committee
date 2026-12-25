@@ -1,0 +1,31 @@
+check,passed
+osaka: without an attack the gate accepts,True
+osaka: a corrupt member cannot spend its own leaf,True
+osaka: a forger cannot contribute 11 signatures,True
+osaka: a forger cannot submit a whole quorum to the hash-based half,True
+osaka: broken LMS: a root without a lattice quorum is refused by the gate,True
+osaka: broken LMS: these attempts spend no leaf,True
+osaka: broken LMS: spending B's leaves takes an approved root and gets it accepted,True
+osaka: broken LMS: B then reverts with LeafReused,True
+osaka: broken LMS: an accepted root spends no further leaf,True
+osaka: broken LMS: B is accepted with fresh leaves,True
+osaka: broken LMS: front-running B with forged signatures gets B accepted,True
+osaka: broken LMS: the late honest copy spends no leaf,True
+osaka: broken lattice: a root forged there is not accepted by the gate,True
+osaka: broken lattice: one hash-based signature short is refused,True
+osaka: broken lattice: an honest root is accepted,True
+amsterdam: without an attack the gate accepts,True
+amsterdam: a corrupt member cannot spend its own leaf,True
+amsterdam: a forger cannot contribute 11 signatures,True
+amsterdam: a forger cannot submit a whole quorum to the hash-based half,True
+amsterdam: broken LMS: a root without a lattice quorum is refused by the gate,True
+amsterdam: broken LMS: these attempts spend no leaf,True
+amsterdam: broken LMS: spending B's leaves takes an approved root and gets it accepted,True
+amsterdam: broken LMS: B then reverts with LeafReused,True
+amsterdam: broken LMS: an accepted root spends no further leaf,True
+amsterdam: broken LMS: B is accepted with fresh leaves,True
+amsterdam: broken LMS: front-running B with forged signatures gets B accepted,True
+amsterdam: broken LMS: the late honest copy spends no leaf,True
+amsterdam: broken lattice: a root forged there is not accepted by the gate,True
+amsterdam: broken lattice: one hash-based signature short is refused,True
+amsterdam: broken lattice: an honest root is accepted,True
