@@ -6,6 +6,8 @@ with the members' own keys, since the contract cannot tell a forgery from a sign
   outsider:       signatures sent straight to the hash-based bridge, by a corrupt member or a forger.
   broken LMS:     a root without a lattice quorum; then a second approved root, still pending, used to
                   spend the leaves of the first.
+  broken LMS, new roots keep coming: each new approved root is used to make the same pending root revert
+                  again; with one approved root open at a time the forger can only complete that root.
   broken lattice: a root forged in the lattice half.
 Each key has four real leaves under a random path.
 """
@@ -18,7 +20,7 @@ from alternatives import key_of, lms, sign
 from dual import F, deploy, err, out
 from measure import Chain, abi, artifact, keccak, write
 
-A, B, FAKE = (hashlib.sha256(b"strict-root-%d" % i).digest() for i in range(3))
+A, B, FAKE, R1, R2 = (hashlib.sha256(b"strict-root-%d" % i).digest() for i in range(5))
 N, T, OTS, HEIGHT_20 = 31, 21, 3, 8
 RULES = (("osaka", 8677), ("amsterdam", 8678))
 
@@ -54,8 +56,8 @@ def attack(rules, port):
         digest = lambda b, r: c.call(b, bsel["digest(bytes32)"] + r)
         accepted = lambda b, r: c.call(b, gsel["accepted(bytes32)"] + r)[-1] == 1
         half = lambda ids, sg: (("b", bytes(ids)), ("b", b"".join(sg)))
-        falcon = [sign((F, i, [digest(fb, r) for r in (A, B, FAKE)])) for i in range(T)]
-        lattice = {r: half(range(T), [s[j] for s in falcon]) for j, r in enumerate((A, B, FAKE))}
+        falcon = [sign((F, i, [digest(fb, r) for r in (A, B, FAKE, R1, R2)])) for i in range(T)]
+        lattice = {r: half(range(T), [s[j] for s in falcon]) for j, r in enumerate((A, B, FAKE, R1, R2))}
         none = (("b", b""), ("b", b""))
         hashed = lambda r, j, ids=range(T): half(ids, [members[i].sign(digest(lb, r), j) for i in ids])
         to_gate = lambda r, first, second: gsel["submit(bytes32,bytes,bytes,bytes,bytes)"] + abi(r, *first, *second)
@@ -95,6 +97,16 @@ def attack(rules, port):
         note("broken LMS: one spent leaf is enough to make B revert", c.reverts(gate, send_b, err("LeafReused()")))
         ok, _, _ = c.send(gate, to_gate(B, lattice[B], half(range(T), [members[i].sign(digest(lb, B), 2 if i == 0 else 1) for i in range(T)])))
         note("broken LMS: B is accepted once that member alone signs again", ok and accepted(gate, B))
+        c.rpc("evm_revert", snap)
+
+        # New approved roots keep arriving while B waits: each one lets the forger make B revert again.
+        snap = c.rpc("evm_snapshot")
+        reverts = 0
+        for j, extra in enumerate((R1, R2)):
+            pending = to_gate(B, lattice[B], hashed(B, j))
+            c.must(gate, to_gate(extra, lattice[extra], hashed(extra, j)))
+            reverts += c.reverts(gate, pending, err("LeafReused()"))
+        note("broken LMS: with new approved roots arriving, the same root reverts each time", reverts == 2 and not accepted(gate, B))
         c.rpc("evm_revert", snap)
 
         # The forger front-runs B itself with other leaves: B is accepted, and the honest copy changes nothing.
