@@ -89,6 +89,14 @@ def attack(rules, port):
         note("broken LMS: B is accepted with fresh leaves", ok and accepted(gate, B))
         c.rpc("evm_revert", snap)
 
+        # The forger spends the leaf of one signer of B only: the other 20 signatures stay valid.
+        snap = c.rpc("evm_snapshot")
+        c.must(gate, to_gate(A, lattice[A], half(range(T), [members[i].sign(digest(lb, A), 1 if i == 0 else 3) for i in range(T)])))
+        note("broken LMS: one spent leaf is enough to make B revert", c.reverts(gate, send_b, err("LeafReused()")))
+        ok, _, _ = c.send(gate, to_gate(B, lattice[B], half(range(T), [members[i].sign(digest(lb, B), 2 if i == 0 else 1) for i in range(T)])))
+        note("broken LMS: B is accepted once that member alone signs again", ok and accepted(gate, B))
+        c.rpc("evm_revert", snap)
+
         # The forger front-runs B itself with other leaves: B is accepted, and the honest copy changes nothing.
         snap = c.rpc("evm_snapshot")
         c.must(gate, to_gate(B, lattice[B], hashed(B, 3)))

@@ -9,6 +9,8 @@ osaka: broken LMS: spending B's leaves takes an approved root and gets it accept
 osaka: broken LMS: B then reverts with LeafReused,True
 osaka: broken LMS: an accepted root spends no further leaf,True
 osaka: broken LMS: B is accepted with fresh leaves,True
+osaka: broken LMS: one spent leaf is enough to make B revert,True
+osaka: broken LMS: B is accepted once that member alone signs again,True
 osaka: broken LMS: front-running B with forged signatures gets B accepted,True
 osaka: broken LMS: the late honest copy spends no leaf,True
 osaka: broken lattice: a root forged there is not accepted by the gate,True
@@ -24,6 +26,8 @@ amsterdam: broken LMS: spending B's leaves takes an approved root and gets it ac
 amsterdam: broken LMS: B then reverts with LeafReused,True
 amsterdam: broken LMS: an accepted root spends no further leaf,True
 amsterdam: broken LMS: B is accepted with fresh leaves,True
+amsterdam: broken LMS: one spent leaf is enough to make B revert,True
+amsterdam: broken LMS: B is accepted once that member alone signs again,True
 amsterdam: broken LMS: front-running B with forged signatures gets B accepted,True
 amsterdam: broken LMS: the late honest copy spends no leaf,True
 amsterdam: broken lattice: a root forged there is not accepted by the gate,True
